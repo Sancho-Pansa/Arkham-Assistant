@@ -284,5 +284,127 @@
       "luck": 1
     },
     "count": 2
-  }
+  },
+  {
+    "name": "Газетный репортаж",
+    "expansion": "Ужас Данвича",
+    "itemType": "TASK",
+    "cost": 0,
+    "hands": 0,
+    "passive": {
+      "description": "Лечебница Аркхэма\nДом Ведьмы\nОфис Газеты\nНаграда: Получите 4 Улики и $5."
+    },
+    "count": 1
+  },
+  {
+    "name": "Генеалогические изыскания",
+    "expansion": "Ужас Данвича",
+    "itemType": "TASK",
+    "cost": 0,
+    "hands": 0,
+    "passive": {
+      "description": "Библиотека\nКладбище\nИсторическое Общество\nНаграда: Получите 1 Уникальную вещь, получите 1 Улику и $2."
+    },
+    "count": 1
+  },
+  {
+    "name": "Карабин",
+    "expansion": "Ужас Данвича",
+    "itemType": "WEAPON",
+    "damage": "PHYSICAL",
+    "cost": 4,
+    "hands": 1,
+    "active": {
+      "description": "Задействуйте эту карту в любой фазе перед проверкой Битвы, чтобы получить +5 к этой проверке.",
+      "phase": "ANY",
+      "stats": {
+        "combat": 5
+      }
+    },
+    "count": 2
+  },
+  {
+    "name": "Кастет",
+    "expansion": "Ужас Данвича",
+    "itemType": "WEAPON",
+    "cost": 3,
+    "hands": 0,
+    "stats": {
+      "combat": 1
+    },
+    "count": 2
+  },
+  {
+    "name": "Коктейль Молотова",
+    "expansion": "Ужас Данвича",
+    "itemType": "WEAPON",
+    "cost": 3,
+    "hands": 1,
+    "stats": {
+      "combat": 6
+    },
+    "passive": {
+      "description": "Сбросьте после применения."
+    },
+    "count": 2
+  },
+  {
+    "name": "Минералогический отчет",
+    "expansion": "Ужас Данвича",
+    "itemType": "TASK",
+    "cost": 0,
+    "hands": 0,
+    "passive": {
+      "description": "Леса\nЧерная пещера\nЛабораторный корпус\nНаграда: Получите 1 Союзника, 2 Улики и $4."
+    },
+    "count": 1
+  },
+  {
+    "name": "Огнемет",
+    "expansion": "Ужас Данвича",
+    "itemType": "WEAPON",
+    "cost": 6,
+    "hands": 2,
+    "active": {
+      "description": "Задействуйте эту карту в любой фазе перед проверкой Битвы, чтобы получить +7 к этой проверке.",
+      "phase": "ANY",
+      "stats": {
+        "combat": 6
+      }
+    },
+    "count": 2
+  },
+  {
+    "name": "Патрулирование улиц",
+    "expansion": "Ужас Данвича",
+    "itemType": "TASK",
+    "cost": 0,
+    "hands": 0,
+    "passive": {
+      "description": "Улицы Исттауна\nУлицы Аптауна\nПолицейский участок\nНаграда: Получите 1 Простую вещь, 1 Улику и $5."
+    },
+    "count": 1
+  },
+  {
+    "name": "Пыльный манускрипт",
+    "expansion": "Ужас Данвича",
+    "itemType": "TOME",
+    "cost": 4,
+    "hands": 0,
+    "stats": {
+      "spell": 1
+    },
+    "count": 2
+  },
+  {
+    "name": "Работа курьером",
+    "expansion": "Ужас Данвича",
+    "itemType": "TASK",
+    "cost": 0,
+    "hands": 0,
+    "passive": {
+      "description": "Пансионат Мамаши\nРечной порт\nЗабегаловка Гиббса\nНаграда: Получите $8."
+    },
+    "count": 1
+  },
 ]
