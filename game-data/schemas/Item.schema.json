@@ -32,18 +32,11 @@
           "type": "string",
           "enum": [
             "NONE",
-            "WEAPON",
+            "PHYSICAL",
+            "MAGICAL",
             "TASK",
             "MISSION",
             "TOME"
-          ]
-        },
-        "damage": {
-          "type":"string",
-          "enum": [
-            "NONE",
-            "MAGICAL",
-            "PHYSICAL"
           ]
         },
         "active": {

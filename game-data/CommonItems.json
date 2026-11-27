@@ -2,8 +2,7 @@
   {
     "name": "«Дерринджер» 18-го калибра",
     "expansion": "Ужас Аркхэма",
-    "itemType": "WEAPON",
-    "damage": "PHYSICAL",
+    "itemType": "PHYSICAL",
     "cost": 3,
     "hands": 1,
     "stats": {
@@ -29,8 +28,7 @@
   {
     "name": "Динамит",
     "expansion": "Ужас Аркхэма",
-    "itemType": "WEAPON",
-    "damage": "PHYSICAL",
+    "itemType": "PHYSICAL",
     "cost": 4,
     "hands": 2,
     "stats": {
@@ -56,8 +54,7 @@
   {
     "name": "Дробовик",
     "expansion": "Ужас Аркхэма",
-    "itemType": "WEAPON",
-    "damage": "PHYSICAL",
+    "itemType": "PHYSICAL",
     "cost": 6,
     "hands": 2,
     "stats": {
@@ -84,8 +81,7 @@
   {
     "name": "Кавалерийская сабля",
     "expansion": "Ужас Аркхэма",
-    "itemType": "WEAPON",
-    "damage": "PHYSICAL",
+    "itemType": "PHYSICAL",
     "cost": 3,
     "hands": 1,
     "stats": {
@@ -108,8 +104,7 @@
   {
     "name": "Кнут",
     "expansion": "Ужас Аркхэма",
-    "itemType": "WEAPON",
-    "damage": "PHYSICAL",
+    "itemType": "PHYSICAL",
     "stats": {
       "combat": 1
     },
@@ -124,8 +119,7 @@
   {
     "name": "Крест",
     "expansion": "Ужас Аркхэма",
-    "itemType": "WEAPON",
-    "damage": "PHYSICAL",
+    "itemType": "MAGICAL",
     "cost": 3,
     "hands": 1,
     "stats": {
@@ -167,8 +161,7 @@
   {
     "name": "Нож",
     "expansion": "Ужас Аркхэма",
-    "itemType": "WEAPON",
-    "damage": "PHYSICAL",
+    "itemType": "PHYSICAL",
     "cost": 2,
     "hands": 1,
     "stats": {
@@ -179,8 +172,7 @@
   {
     "name": "Пистолет 45-го калибра",
     "expansion": "Ужас Аркхэма",
-    "itemType": "WEAPON",
-    "damage": "PHYSICAL",
+    "itemType": "PHYSICAL",
     "cost": 5,
     "hands": 1,
     "stats": {
@@ -191,8 +183,7 @@
   {
     "name": "Револьвер 38-го калибра",
     "expansion": "Ужас Аркхэма",
-    "itemType": "WEAPON",
-    "damage": "PHYSICAL",
+    "itemType": "PHYSICAL",
     "cost": 4,
     "hands": 1,
     "stats": {
@@ -203,8 +194,7 @@
   {
     "name": "Ружьё",
     "expansion": "Ужас Аркхэма",
-    "itemType": "WEAPON",
-    "damage": "PHYSICAL",
+    "itemType": "PHYSICAL",
     "cost": 6,
     "hands": 2,
     "stats": {
@@ -239,8 +229,7 @@
   {
     "name": "Томми-ган",
     "expansion": "Ужас Аркхэма",
-    "itemType": "WEAPON",
-    "damage": "PHYSICAL",
+    "itemType": "PHYSICAL",
     "cost": 7,
     "hands": 2,
     "stats": {
@@ -251,8 +240,7 @@
   {
     "name": "Топор",
     "expansion": "Ужас Аркхэма",
-    "itemType": "WEAPON",
-    "damage": "PHYSICAL",
+    "itemType": "PHYSICAL",
     "cost": 3,
     "hands": 1,
     "stats": {
@@ -310,8 +298,7 @@
   {
     "name": "Карабин",
     "expansion": "Ужас Данвича",
-    "itemType": "WEAPON",
-    "damage": "PHYSICAL",
+    "itemType": "PHYSICAL",
     "cost": 4,
     "hands": 1,
     "active": {
@@ -326,7 +313,7 @@
   {
     "name": "Кастет",
     "expansion": "Ужас Данвича",
-    "itemType": "WEAPON",
+    "itemType": "PHYSICAL",
     "cost": 3,
     "hands": 0,
     "stats": {
@@ -337,8 +324,7 @@
   {
     "name": "Коктейль Молотова",
     "expansion": "Ужас Данвича",
-    "itemType": "WEAPON",
-    "damage": "PHYSICAL",
+    "itemType": "PHYSICAL",
     "cost": 3,
     "hands": 1,
     "stats": {
@@ -363,8 +349,7 @@
   {
     "name": "Огнемет",
     "expansion": "Ужас Данвича",
-    "itemType": "WEAPON",
-    "damage": "PHYSICAL",
+    "itemType": "PHYSICAL",
     "cost": 6,
     "hands": 2,
     "active": {
@@ -451,8 +436,7 @@
   {
     "name": "Керосин",
     "expansion": "Ужас Кингспорта",
-    "itemType": "WEAPON",
-    "damage": "PHYSICAL",
+    "itemType": "PHYSICAL",
     "cost": 2,
     "hands": 1,
     "active": {
@@ -467,8 +451,7 @@
   {
     "name": "Крупнокалиберная винтовка",
     "expansion": "Ужас Кингспорта",
-    "itemType": "WEAPON",
-    "damage": "PHYSICAL",
+    "itemType": "PHYSICAL",
     "cost": 7,
     "hands": 2,
     "active": {
