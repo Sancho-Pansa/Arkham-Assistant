@@ -5,6 +5,12 @@
         "Investigators.json"
       ],
       "url": "/schemas/Investigator.schema.json"
+    },
+    {
+      "fileMatch": [
+        "CommonItems.json"
+      ],
+      "url": "/schemas/Item.schema.json"
     }
   ]
 }

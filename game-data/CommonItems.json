@@ -2,23 +2,15 @@
   {
     "name": "«Дерринджер» 18-го калибра",
     "expansion": "Ужас Аркхэма",
-    "itemType": "PHYSICAL",
+    "itemType": "WEAPON",
+    "damage": "PHYSICAL",
     "cost": 3,
     "hands": 1,
     "stats": {
       "combat": 2
     },
-    "passive": "«Дерринджер» нельзя потерять или украсть, если только вы сами не разрешите.",
-    "count": 2
-  },
-  {
-    "name": "«Томми-ган»",
-    "expansion": "Ужас Аркхэма",
-    "itemType": "PHYSICAL",
-    "cost": 7,
-    "hands": 2,
-    "stats": {
-      "combat": 6
+    "passive": {
+      "description": "«Дерринджер» нельзя потерять или украсть, если только вы сами не разрешите."
     },
     "count": 2
   },
@@ -37,13 +29,16 @@
   {
     "name": "Динамит",
     "expansion": "Ужас Аркхэма",
-    "itemType": "PHYSICAL",
+    "itemType": "WEAPON",
+    "damage": "PHYSICAL",
     "cost": 4,
     "hands": 2,
     "stats": {
       "combat": 8
     },
-    "passive": "Сбросьте эту карту после применения.",
+    "passive": {
+      "description": "Сбросьте эту карту после применения."
+    },
     "count": 2
   },
   {
@@ -61,7 +56,8 @@
   {
     "name": "Дробовик",
     "expansion": "Ужас Аркхэма",
-    "itemType": "PHYSICAL",
+    "itemType": "WEAPON",
+    "damage": "PHYSICAL",
     "cost": 6,
     "hands": 2,
     "stats": {
@@ -88,7 +84,8 @@
   {
     "name": "Кавалерийская сабля",
     "expansion": "Ужас Аркхэма",
-    "itemType": "PHYSICAL",
+    "itemType": "WEAPON",
+    "damage": "PHYSICAL",
     "cost": 3,
     "hands": 1,
     "stats": {
@@ -111,7 +108,8 @@
   {
     "name": "Кнут",
     "expansion": "Ужас Аркхэма",
-    "itemType": "PHYSICAL",
+    "itemType": "WEAPON",
+    "damage": "PHYSICAL",
     "stats": {
       "combat": 1
     },
@@ -126,14 +124,20 @@
   {
     "name": "Крест",
     "expansion": "Ужас Аркхэма",
-    "itemType": "MAGICAL",
+    "itemType": "WEAPON",
+    "damage": "PHYSICAL",
     "cost": 3,
     "hands": 1,
     "stats": {
       "combat": 0,
       "horror": 1
     },
-    "passive": "+3 к проверкам битвы против Нежити.",
+    "passive": {
+      "description": "+3 к проверкам битвы против Нежити.",
+      "stats": {
+        "combat": 3
+      }
+    },
     "count": 2
   },
   {
@@ -163,7 +167,8 @@
   {
     "name": "Нож",
     "expansion": "Ужас Аркхэма",
-    "itemType": "PHYSICAL",
+    "itemType": "WEAPON",
+    "damage": "PHYSICAL",
     "cost": 2,
     "hands": 1,
     "stats": {
@@ -174,7 +179,8 @@
   {
     "name": "Пистолет 45-го калибра",
     "expansion": "Ужас Аркхэма",
-    "itemType": "PHYSICAL",
+    "itemType": "WEAPON",
+    "damage": "PHYSICAL",
     "cost": 5,
     "hands": 1,
     "stats": {
@@ -185,7 +191,8 @@
   {
     "name": "Револьвер 38-го калибра",
     "expansion": "Ужас Аркхэма",
-    "itemType": "PHYSICAL",
+    "itemType": "WEAPON",
+    "damage": "PHYSICAL",
     "cost": 4,
     "hands": 1,
     "stats": {
@@ -196,7 +203,8 @@
   {
     "name": "Ружьё",
     "expansion": "Ужас Аркхэма",
-    "itemType": "PHYSICAL",
+    "itemType": "WEAPON",
+    "damage": "PHYSICAL",
     "cost": 6,
     "hands": 2,
     "stats": {
@@ -229,19 +237,34 @@
     "count": 2
   },
   {
+    "name": "Томми-ган",
+    "expansion": "Ужас Аркхэма",
+    "itemType": "WEAPON",
+    "damage": "PHYSICAL",
+    "cost": 7,
+    "hands": 2,
+    "stats": {
+      "combat": 6
+    },
+    "count": 2
+  },
+  {
     "name": "Топор",
     "expansion": "Ужас Аркхэма",
-    "itemType": "PHYSICAL",
+    "itemType": "WEAPON",
+    "damage": "PHYSICAL",
     "cost": 3,
     "hands": 1,
     "stats": {
       "combat": 2
     },
-    "passive": "+3 к проверкам битвы, если в другой руке у вашего сыщика ничего нет.",
+    "passive": {
+      "description": "+3 к проверкам битвы, если в другой руке у вашего сыщика ничего нет."
+    },
     "count": 2
   },
   {
-    "name": "Тёмный плащ",
+    "name": "Темный плащ",
     "expansion": "Ужас Аркхэма",
     "itemType": "NONE",
     "cost": 2,
