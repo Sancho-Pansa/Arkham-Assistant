@@ -8,7 +8,8 @@
     },
     {
       "fileMatch": [
-        "CommonItems.json"
+        "CommonItems.json",
+        "UniqueItems.json"
       ],
       "url": "/schemas/Item.schema.json"
     }
