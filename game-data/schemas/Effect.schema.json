@@ -14,12 +14,15 @@
       "description": "Effect JSON",
       "properties": {
         "description": {
+          "$comment": "Effect textual description",
           "type": "string"
         },
         "phase": {
+          "$comment": "Usable Phase. If description does not mention specific Phase (from schema), then ANY is assumed.",
           "$ref": "Phases.schema.json"
         },
         "bonuses": {
+          "$comment": "Set of bonuses provided by the effect (passively, if it is passive; or after activation). Could be negative number (then it is a penalty)",
           "$ref": "Stats.schema.json"
         }
       },

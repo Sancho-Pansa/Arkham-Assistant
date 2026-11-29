@@ -6,39 +6,51 @@
   "type": "object",
   "properties": {
     "speed": {
+      "$comment": "Скорость",
       "type": "integer"
     },
     "sneak": {
+      "$comment": "Скрытность",
       "type": "integer"
     },
     "fight": {
+      "$comment": "Сила",
       "type": "integer"
     },
     "will": {
+      "$comment": "Воля",
       "type": "integer"
     },
     "lore": {
+      "$comment": "Знания",
       "type": "integer"
     },
     "luck": {
+      "$comment": "Удача",
       "type": "integer"
     },
     "combat": {
+      "$comment": "Битва",
       "type": "integer"
     },
     "horror": {
+      "$comment": "Ужас",
       "type": "integer"
     },
     "evade": {
+      "$comment": "Уход",
       "type": "integer"
     },
     "spell": {
+      "$comment": "Сложность прочтения заклинания",
       "type": "integer"
     },
     "stamina": {
+      "$comment": "Здоровье",
       "type": "integer"
     },
     "sanity": {
+      "$comment": "Рассудок",
       "type": "integer"
     }
   }

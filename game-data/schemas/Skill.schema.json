@@ -1,13 +1,13 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "sanchopansa.io/schemas/arkham/skill.schema.json",
+  "$id": "skill.schema.json",
   "title": "Skill List Schema",
   "type": "array",
   "items": {
-    "$ref": "#/definitions/Ally"
+    "$ref": "#/definitions/Skill"
   },
   "definitions": {
-    "Ally": {
+    "Skill": {
       "type": "object",
       "title": "Instance of Skill",
       "description": "Skill JSON",
@@ -18,26 +18,11 @@
         "expansion": {
           "$ref": "Expansions.schema.json"
         },
-        "stats": {
-          "$ref": "Stats.schema.json"
-        },
         "active": {
-          "type": "object",
-          "properties": {
-            "description": {
-              "type": "string"
-            },
-            "phase": {
-              "$ref": "Phases.schema.json"
-            }
-          },
-          "required": [
-            "description",
-            "phase"
-          ]
+          "$ref": "Effect.schema.json"
         },
         "passive": {
-          "type": "string"
+          "$ref": "Effect.schema.json"
         }
       },
       "required": [
@@ -47,9 +32,6 @@
       "anyOf": [
         {
           "required": ["active"]
-        },
-        {
-          "required": ["stats"]
         },
         {
           "required": ["passive"]
