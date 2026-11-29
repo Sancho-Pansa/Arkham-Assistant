@@ -19,5 +19,11 @@
       ],
       "url": "/schemas/Spell.schema.json"
     },
+    {
+      "fileMatch": [
+        "Skills.json"
+      ],
+      "url": "/schemas/Skill.schema.json"
+    }
   ]
 }

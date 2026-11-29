@@ -1,34 +1,23 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "effect.schema.json",
   "title": "Schema for an abstract Effect",
   "description": "An abstract Effect (which could be active, passive, or something else) tends to have similar set of fields",
   "type": "object",
-  "items": {
-    "$ref": "#/definitions/Effect"
-  },
-  "definitions": {
-    "Effect": {
-      "type": "object",
-      "title": "Some Effect of the game entity",
-      "description": "Effect JSON",
-      "properties": {
-        "description": {
-          "$comment": "Effect textual description",
-          "type": "string"
-        },
-        "phase": {
-          "$comment": "Usable Phase. If description does not mention specific Phase (from schema), then ANY is assumed.",
-          "$ref": "Phases.schema.json"
-        },
-        "bonuses": {
-          "$comment": "Set of bonuses provided by the effect (passively, if it is passive; or after activation). Could be negative number (then it is a penalty)",
-          "$ref": "Stats.schema.json"
-        }
-      },
-      "required": [
-        "description"
-      ]
+  "properties": {
+    "description": {
+      "$comment": "Effect textual description",
+      "type": "string"
+    },
+    "phase": {
+      "$comment": "Usable Phase. If description does not mention specific Phase (from schema), then ANY is assumed.",
+      "$ref": "Phases.schema.json"
+    },
+    "bonuses": {
+      "$comment": "Set of bonuses provided by the effect (passively, if it is passive; or after activation). Could be negative number (then it is a penalty)",
+      "$ref": "Stats.schema.json"
     }
-  }
+  },
+  "required": [
+    "description"
+  ]
 }
