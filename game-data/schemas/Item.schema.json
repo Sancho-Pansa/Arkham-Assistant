@@ -1,6 +1,6 @@
 {
-  "$schema": "http://json-schema.org/draft-06/schema#",
-  "$id": "sanchopansa.io/schemas/arkham/item.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "item.schema.json",
   "title": "Item List Schema",
   "type": "array",
   "items": {
@@ -32,32 +32,21 @@
           "type": "string",
           "enum": [
             "NONE",
-            "MAGICAL",
             "PHYSICAL",
+            "MAGICAL",
             "TASK",
             "MISSION",
             "TOME"
           ]
         },
         "active": {
-          "type": "object",
-          "properties": {
-            "description": {
-              "type": "string"
-            },
-            "phase": {
-              "$ref": "Phases.schema.json"
-            }
-          },
-          "required": [
-            "description",
-            "phase"
-          ]
+          "$ref": "Effect.schema.json"
         },
         "passive": {
-          "type": "string"
+          "$ref": "Effect.schema.json"
         },
         "count": {
+          "$comment": "Quantity of this item cards in the expansion",
           "type": "integer"
         }
       },
@@ -70,6 +59,5 @@
         "count"
       ]
     }
-
   }
 }

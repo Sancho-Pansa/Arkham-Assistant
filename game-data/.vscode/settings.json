@@ -5,6 +5,19 @@
         "Investigators.json"
       ],
       "url": "/schemas/Investigator.schema.json"
-    }
+    },
+    {
+      "fileMatch": [
+        "CommonItems.json",
+        "UniqueItems.json"
+      ],
+      "url": "/schemas/Item.schema.json"
+    },
+    {
+      "fileMatch": [
+        "Spells.json"
+      ],
+      "url": "/schemas/Spell.schema.json"
+    },
   ]
 }

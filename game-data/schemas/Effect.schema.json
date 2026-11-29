@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "effect.schema.json",
+  "title": "Schema for an abstract Effect",
+  "description": "An abstract Effect (which could be active, passive, or something else) tends to have similar set of fields",
+  "type": "object",
+  "items": {
+    "$ref": "#/definitions/Effect"
+  },
+  "definitions": {
+    "Effect": {
+      "type": "object",
+      "title": "Some Effect of the game entity",
+      "description": "Effect JSON",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "phase": {
+          "$ref": "Phases.schema.json"
+        },
+        "bonuses": {
+          "$ref": "Stats.schema.json"
+        }
+      },
+      "required": [
+        "description"
+      ]
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "sanchopansa.io/schemas/arkham/spell.schema.json",
+  "$id": "spell.schema.json",
   "title": "Spell List Schema",
   "type": "array",
   "items": {
@@ -29,22 +29,10 @@
           "enum": [0, 1, 2]
         },
         "active": {
-          "type": "object",
-          "properties": {
-            "description": {
-              "type": "string"
-            },
-            "phase": {
-              "$ref": "Phases.schema.json"
-            }
-          },
-          "required": [
-            "description",
-            "phase"
-          ]
+          "$ref": "Effect.schema.json"
         },
         "passive": {
-          "type": "string"
+          "$ref": "Effect.schema.json"
         },
         "count": {
           "type": "integer"
