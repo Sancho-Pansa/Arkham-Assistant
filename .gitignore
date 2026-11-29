@@ -119,3 +119,9 @@ jspm_packages/
 .node_repl_history
 out
 dist
+
+# Game-data (temporal AI usage)
+game-data/tmp
+game-data/.codex
+game-data/references/**
+game-data/**.md
