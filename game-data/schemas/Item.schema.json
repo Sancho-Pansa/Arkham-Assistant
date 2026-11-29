@@ -21,9 +21,6 @@
         "cost": {
           "type": "integer"
         },
-        "stats": {
-          "$ref": "Stats.schema.json"
-        },
         "hands": {
           "type": "integer",
           "enum": [0, 1, 2]
