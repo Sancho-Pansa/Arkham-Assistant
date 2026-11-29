@@ -5,11 +5,14 @@
   "description": "",
   "type": "string",
   "enum": [
-    "UPKEEP",
-    "MOVEMENT",
-    "ARKHAM_ENCOUNTER",
-    "OTHER_WORLD_ENCOUNTER",
-    "MYTHOS",
-    "ANY"
+    "ARKHAM_HORROR",
+    "DUNWICH_HORROR",
+    "INNSMOUTH_HORROR",
+    "KINSPORT_HORROR",
+    "MISCATONIC_HORROR",
+    "CURSE_OF_THE_DARK_PHARAOH",
+    "THE_KING_IN_YELLOW",
+    "BLACK_GOAT_OF_THE_WILDS",
+    "LURKER_AT_THE_THRESHOLD"
   ]
 }

@@ -40,35 +40,13 @@
           ]
         },
         "active": {
-          "type": "object",
-          "properties": {
-            "description": {
-              "type": "string"
-            },
-            "phase": {
-              "$ref": "Phases.schema.json"
-            },
-            "stats": {
-              "$ref": "Stats.schema.json"
-            }
-          },
-          "required": [
-            "description",
-            "phase"
-          ]
+          "$ref": "Effect.schema.json"
         },
         "passive": {
-          "type": "object",
-          "properties": {
-            "description": {
-              "type": "string"
-            },
-            "phase": {
-              "$ref": "Phases.schema.json"
-            }
-          }
+          "$ref": "Effect.schema.json"
         },
         "count": {
+          "$comment": "Quantity of this item cards in the expansion",
           "type": "integer"
         }
       },
