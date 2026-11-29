@@ -1,6 +1,5 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "sanchopansa.io/schemas/arkham/ally.schema.json",
   "title": "Ally List Schema",
   "type": "array",
   "items": {
@@ -18,40 +17,31 @@
         "expansion": {
           "$ref": "Expansions.schema.json"
         },
-        "stats": {
-          "$ref": "Stats.schema.json"
-        },
         "onDraw": {
-          "type": "string"
+          "$ref": "Effect.schema.json"
         },
         "active": {
-          "type": "object",
-          "properties": {
-            "description": {
-              "type": "string"
-            },
-            "phase": {
-              "$ref": "Phases.schema.json"
-            }
-          },
-          "required": [
-            "description",
-            "phase"
-          ]
+          "$ref": "Effect.schema.json"
         },
         "passive": {
-          "type": "string"
-        },
-        "onDiscard": {
-          "type": "string"
+          "$ref": "Effect.schema.json"
         }
       },
       "required": [
         "name",
-        "expansion",
-        "stats"
+        "expansion"
+      ],
+      "anyOf": [
+        {
+          "required": ["passive"]
+        },
+        {
+          "required": ["active"]
+        },
+        {
+          "required": ["onDraw"]
+        }
       ]
     }
-
   }
 }
