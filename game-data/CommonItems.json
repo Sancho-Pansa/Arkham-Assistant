@@ -5,11 +5,11 @@
     "itemType": "PHYSICAL",
     "cost": 3,
     "hands": 1,
-    "stats": {
-      "combat": 2
-    },
     "passive": {
-      "description": "«Дерринджер» нельзя потерять или украсть, если только вы сами не разрешите."
+      "description": "+2 к проверкам Битвы. «Дерринджер» нельзя потерять или украсть, если только вы сами не разрешите.",
+      "bonuses": {
+        "combat": 2
+      }
     },
     "count": 2
   },
@@ -31,11 +31,11 @@
     "itemType": "PHYSICAL",
     "cost": 4,
     "hands": 2,
-    "stats": {
-      "combat": 8
-    },
     "passive": {
-      "description": "Сбросьте эту карту после применения."
+      "description": "+8 к проверкам Битвы. Сбросьте эту карту после применения.",
+      "bonuses": {
+        "combat": 8
+      }
     },
     "count": 2
   },
@@ -57,14 +57,17 @@
     "itemType": "PHYSICAL",
     "cost": 6,
     "hands": 2,
-    "stats": {
-      "combat": 4
-    },
     "active": {
       "phase": "ANY",
       "description": "Если вы используете эту карту в бою при проверках битвы каждая выпавшая 6 даёт 2 успеха."
     },
-    "count": 2
+    "count": 2,
+    "passive": {
+      "description": "+4 к проверкам Битвы.",
+      "bonuses": {
+        "combat": 4
+      }
+    }
   },
   {
     "name": "Еда",
@@ -84,10 +87,13 @@
     "itemType": "PHYSICAL",
     "cost": 3,
     "hands": 1,
-    "stats": {
-      "combat": 2
-    },
-    "count": 2
+    "count": 2,
+    "passive": {
+      "description": "+2 к проверкам Битвы.",
+      "bonuses": {
+        "combat": 2
+      }
+    }
   },
   {
     "name": "Карта Аркхэма",
@@ -105,16 +111,19 @@
     "name": "Кнут",
     "expansion": "Ужас Аркхэма",
     "itemType": "PHYSICAL",
-    "stats": {
-      "combat": 1
-    },
     "cost": 2,
     "hands": 1,
     "active": {
       "description": "Задействуйте эту карту после проверки битвы, чтобы перебросить 1 кубик.",
       "phase": "ANY"
     },
-    "count": 2
+    "count": 2,
+    "passive": {
+      "description": "+1 к проверкам Битвы.",
+      "bonuses": {
+        "combat": 1
+      }
+    }
   },
   {
     "name": "Крест",
@@ -122,14 +131,11 @@
     "itemType": "MAGICAL",
     "cost": 3,
     "hands": 1,
-    "stats": {
-      "combat": 0,
-      "horror": 1
-    },
     "passive": {
-      "description": "+3 к проверкам битвы против Нежити.",
-      "stats": {
-        "combat": 3
+      "description": "+1 к проверкам Ужаса. +3 к проверкам битвы против Нежити.",
+      "bonuses": {
+        "combat": 0,
+        "horror": 1
       }
     },
     "count": 2
@@ -164,10 +170,13 @@
     "itemType": "PHYSICAL",
     "cost": 2,
     "hands": 1,
-    "stats": {
-      "combat": 1
-    },
-    "count": 2
+    "count": 2,
+    "passive": {
+      "description": "+1 к проверкам Битвы.",
+      "bonuses": {
+        "combat": 1
+      }
+    }
   },
   {
     "name": "Пистолет 45-го калибра",
@@ -175,10 +184,13 @@
     "itemType": "PHYSICAL",
     "cost": 5,
     "hands": 1,
-    "stats": {
-      "combat": 4
-    },
-    "count": 2
+    "count": 2,
+    "passive": {
+      "description": "+4 к проверкам Битвы.",
+      "bonuses": {
+        "combat": 4
+      }
+    }
   },
   {
     "name": "Револьвер 38-го калибра",
@@ -186,10 +198,13 @@
     "itemType": "PHYSICAL",
     "cost": 4,
     "hands": 1,
-    "stats": {
-      "combat": 3
-    },
-    "count": 2
+    "count": 2,
+    "passive": {
+      "description": "+3 к проверкам Битвы.",
+      "bonuses": {
+        "combat": 3
+      }
+    }
   },
   {
     "name": "Ружьё",
@@ -197,10 +212,13 @@
     "itemType": "PHYSICAL",
     "cost": 6,
     "hands": 2,
-    "stats": {
-      "combat": 5
-    },
-    "count": 2
+    "count": 2,
+    "passive": {
+      "description": "+5 к проверкам Битвы.",
+      "bonuses": {
+        "combat": 5
+      }
+    }
   },
   {
     "name": "Старый дневник",
@@ -232,10 +250,13 @@
     "itemType": "PHYSICAL",
     "cost": 7,
     "hands": 2,
-    "stats": {
-      "combat": 6
-    },
-    "count": 2
+    "count": 2,
+    "passive": {
+      "description": "+6 к проверкам Битвы.",
+      "bonuses": {
+        "combat": 6
+      }
+    }
   },
   {
     "name": "Топор",
@@ -243,11 +264,11 @@
     "itemType": "PHYSICAL",
     "cost": 3,
     "hands": 1,
-    "stats": {
-      "combat": 2
-    },
     "passive": {
-      "description": "+3 к проверкам битвы, если в другой руке у вашего сыщика ничего нет."
+      "description": "+2 к проверкам Битвы. +3 к проверкам битвы, если в другой руке у вашего сыщика ничего нет.",
+      "bonuses": {
+        "combat": 2
+      }
     },
     "count": 2
   },
@@ -257,10 +278,13 @@
     "itemType": "NONE",
     "cost": 2,
     "hands": 0,
-    "stats": {
-      "evade": 1
-    },
-    "count": 2
+    "count": 2,
+    "passive": {
+      "description": "+1 к проверкам Ухода.",
+      "bonuses": {
+        "evade": 1
+      }
+    }
   },
   {
     "name": "Фонарь",
@@ -268,10 +292,13 @@
     "itemType": "NONE",
     "cost": 3,
     "hands": 0,
-    "stats": {
-      "luck": 1
-    },
-    "count": 2
+    "count": 2,
+    "passive": {
+      "description": "+1 к Удаче.",
+      "bonuses": {
+        "luck": 1
+      }
+    }
   },
   {
     "name": "Газетный репортаж",
@@ -304,7 +331,7 @@
     "active": {
       "description": "Задействуйте эту карту в любой фазе перед проверкой Битвы, чтобы получить +5 к этой проверке.",
       "phase": "ANY",
-      "stats": {
+      "bonuses": {
         "combat": 5
       }
     },
@@ -316,10 +343,13 @@
     "itemType": "PHYSICAL",
     "cost": 3,
     "hands": 0,
-    "stats": {
-      "combat": 1
-    },
-    "count": 2
+    "count": 2,
+    "passive": {
+      "description": "+1 к проверкам Битвы.",
+      "bonuses": {
+        "combat": 1
+      }
+    }
   },
   {
     "name": "Коктейль Молотова",
@@ -327,11 +357,11 @@
     "itemType": "PHYSICAL",
     "cost": 3,
     "hands": 1,
-    "stats": {
-      "combat": 6
-    },
     "passive": {
-      "description": "Сбросьте после применения."
+      "description": "+6 к проверкам Битвы. Сбросьте после применения.",
+      "bonuses": {
+        "combat": 6
+      }
     },
     "count": 2
   },
@@ -355,8 +385,8 @@
     "active": {
       "description": "Задействуйте эту карту в любой фазе перед проверкой Битвы, чтобы получить +7 к этой проверке.",
       "phase": "ANY",
-      "stats": {
-        "combat": 6
+      "bonuses": {
+        "combat": 7
       }
     },
     "count": 2
@@ -378,10 +408,13 @@
     "itemType": "TOME",
     "cost": 4,
     "hands": 0,
-    "stats": {
-      "spell": 1
-    },
-    "count": 2
+    "count": 2,
+    "passive": {
+      "description": "+1 к проверкам Заклинания.",
+      "bonuses": {
+        "spell": 1
+      }
+    }
   },
   {
     "name": "Работа курьером",
@@ -412,10 +445,14 @@
     "itemType": "NONE",
     "cost": 3,
     "hands": 0,
-    "stats": {
-      "will": 1
-    },
     "passive": {
+      "description": "+1 к Воле.",
+      "phase": "ANY",
+      "bonuses": {
+        "will": 1
+      }
+    },
+    "active": {
       "description": "Сбросьте эту карту в любой фазе, чтобы не быть арестованным.",
       "phase": "ANY"
     },
@@ -442,7 +479,7 @@
     "active": {
       "description": "Задействуйте карту в любой фазе перед проверкой Битвы, чтобы получить +4 к этой проверке.\nЗаплатите $1, чтобы восстановить керосин.",
       "phase": "ANY",
-      "stats": {
+      "bonuses": {
         "combat": 4
       }
     },
@@ -457,7 +494,7 @@
     "active": {
       "description": "Задействуйте карту в любой фазе перед проверкой Битвы, чтобы получить +8 к этой проверке.\nЗаплатите $2, чтобы восстановить крупнокалиберную винтовку.",
       "phase": "ANY",
-      "stats": {
+      "bonuses": {
         "combat": 8
       }
     },
@@ -501,5 +538,145 @@
       "sneak": 1
     },
     "count": 2
+  },
+  {
+    "name": "Дневник режиссера",
+    "expansion": "Король в Жёлтом",
+    "itemType": "TOME",
+    "cost": 4,
+    "hands": 0,
+    "active": {
+      "phase": "ANY",
+      "description": "Сбросьте эту карту, когда повышается уровень ужаса, чтобы сократить его повышение на 1."
+    },
+    "count": 2
+  },
+  {
+    "name": "Журналистское удостоверение",
+    "expansion": "Король в Жёлтом",
+    "itemType": "NONE",
+    "cost": 5,
+    "hands": 0,
+    "active": {
+      "phase": "ANY",
+      "description": "Задействуйте, когда получаете одну или более улик, чтобы получить 1 добавочную улику."
+    },
+    "count": 2
+  },
+  {
+    "name": "Карта лей-линий",
+    "expansion": "Король в Жёлтом",
+    "itemType": "NONE",
+    "cost": 2,
+    "hands": 0,
+    "passive": {
+      "description": "Можете игнорировать все штрафы к проверкам навыков, вызванные картой Мифа с подтипом «процесс»."
+    },
+    "count": 2
+  },
+  {
+    "name": "Ключ от банковской ячейки",
+    "expansion": "Король в Жёлтом",
+    "itemType": "NONE",
+    "cost": 2,
+    "hands": 0,
+    "active": {
+      "phase": "MOVEMENT",
+      "description": "Находясь в банке Аркхэма, потратьте 1 единицу движения и сбросьте эту карту, чтобы пройти проверку Удачи (-2). При успехе возьмите 1 уникальную вещь. При провале получите 2 улики."
+    },
+    "count": 3
+  },
+  {
+    "name": "Седанет",
+    "expansion": "Король в Жёлтом",
+    "itemType": "NONE",
+    "cost": 4,
+    "hands": 0,
+    "passive": {
+      "description": "Находясь на улице, вы можете автоматически уйти от монстров со стойкостью 1."
+    },
+    "count": 2
+  },
+  {
+    "name": "Сценарий дублера",
+    "expansion": "Король в Жёлтом",
+    "itemType": "TOME",
+    "cost": 3,
+    "hands": 0,
+    "active": {
+      "phase": "MOVEMENT",
+      "description": "Задействуйте и потратьте 2 единицы движения, чтобы пройти проверку Воли (-2). При успехе возьмите 1 заклинание, получите 2 улики и сбросьте сценарий дублера. При провале потеряйте 1 рассудок."
+    },
+    "count": 3
+  },
+  {
+    "name": "Часовая бомба",
+    "expansion": "Король в Жёлтом",
+    "itemType": "NONE",
+    "cost": 3,
+    "hands": 0,
+    "active": {
+      "phase": "MOVEMENT",
+      "description": "Можете оставить эту карту в локации или на улице Аркхэма, где вы находитесь, положив на нее до 3 улик из банка."
+    },
+    "passive": {
+      "phase": "UPKEEP",
+      "description": "Если эта карта находится в локации или на улице, сбросьте с нее 1 улику. Если улик на ней нет, сбросьте эту карту — при этом все монстры из этой локации или с этой улицы возвращаются в пул, а здоровье всех сыщиков в этой локации или на этой улице падает до 0."
+    },
+    "count": 3
+  },
+  {
+    "name": "Библия короля Якова",
+    "expansion": "Затаившийся у порога",
+    "itemType": "TOME",
+    "cost": 3,
+    "hands": 0,
+    "active": {
+      "phase": "MOVEMENT",
+      "description": "Задействуйте и потратьте 2 единицы движения, чтобы восстановить 1 единицу рассудка и получить +1 к проверкам Ужаса до конца хода.",
+      "bonuses": {
+        "horror": 1
+      }
+    },
+    "count": 1
+  },
+  {
+    "name": "Дорогой костюм",
+    "expansion": "Затаившийся у порога",
+    "itemType": "NONE",
+    "cost": 5,
+    "hands": 0,
+    "passive": {
+      "description": "+1 ко всем проверкам навыков в результате контактов в Аркхэме. Сбросьте дорогой костюм, если теряете любое количество единиц здоровья."
+    },
+    "count": 1
+  },
+  {
+    "name": "Кувалда",
+    "expansion": "Затаившийся у порога",
+    "itemType": "PHYSICAL",
+    "cost": 6,
+    "hands": 2,
+    "passive": {
+      "description": "+3 к проверкам Битвы, +1 к проверкам Силы. Снижает стойкость монстров, с которыми вы сражаетесь, на 1, минимум до 1 (не влияет на их ценность как трофеев).",
+      "bonuses": {
+        "combat": 3,
+        "fight": 1
+      }
+    },
+    "count": 1
+  },
+  {
+    "name": "Фотокамера",
+    "expansion": "Затаившийся у порога",
+    "itemType": "NONE",
+    "cost": 5,
+    "hands": 0,
+    "active": {
+      "phase": "ANY",
+      "description": "Сбросьте фотокамеру, когда вы получаете улику, и получите ещё одну улику. Любой сыщик по вашему выбору также получает одну улику."
+    },
+    "count": 1
   }
+
 ]
