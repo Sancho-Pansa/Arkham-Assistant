@@ -1,22 +1,19 @@
 package io.sanchopansa.arkham.core.cards;
 
 import io.sanchopansa.arkham.core.Expansion;
-import io.sanchopansa.arkham.core.Phase;
 
 public final class CommonItem extends AbstractItem {
-    private static final CardType ITEM_TYPE = CardType.COMMON_ITEM;
+    private static final CardType CARD_TYPE = CardType.COMMON_ITEM;
 
     public CommonItem(Expansion e,
                       String name,
                       int price,
                       String itemType,
                       int hands,
-                      BonusStats bonusStats,
-                      String active,
-                      Phase phaseToUse,
-                      String passive
+                      CardEffect active,
+                      CardEffect passive
     ) {
-        super(e, name, ITEM_TYPE, bonusStats, price, itemType, hands, active, phaseToUse, passive);
+        super(e, name, CARD_TYPE, price, itemType, hands, active, passive);
     }
 
     @Override
@@ -27,9 +24,7 @@ public final class CommonItem extends AbstractItem {
                 this.price,
                 this.itemType.toString(),
                 this.hands,
-                this.bonusStats,
-                this.active.description(),
-                this.active.usablePhase(),
+                this.active,
                 this.passive
         );
     }

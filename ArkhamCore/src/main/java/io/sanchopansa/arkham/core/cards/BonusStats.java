@@ -7,6 +7,8 @@ public record BonusStats(
         int speed, int sneak, int fight, int will, int lore, int luck, int combat, int horror,
         int evade, int spell, int stamina, int sanity
 ) {
+    public static final BonusStats ZERO = new BonusStats(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+
     public static Builder createBuilder() {
         return new Builder();
     }

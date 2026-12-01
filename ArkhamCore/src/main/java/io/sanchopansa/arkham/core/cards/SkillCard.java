@@ -1,19 +1,23 @@
 package io.sanchopansa.arkham.core.cards;
 
-import io.sanchopansa.arkham.core.ActiveEffect;
 import io.sanchopansa.arkham.core.Expansion;
-import io.sanchopansa.arkham.core.Phase;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
 public final class SkillCard extends AbstractCard {
     private static final CardType CARD_TYPE = CardType.SKILL;
 
-    public SkillCard(Expansion e, String name, BonusStats bonusStats, Phase phaseToUse, String active, String passive) {
-        super(e, name, CARD_TYPE, bonusStats, active, phaseToUse, passive);
+    public SkillCard(Expansion e,
+                     String name,
+                     CardEffect passive,
+                     CardEffect active
+    ) {
+       super(e, name, CARD_TYPE, active, passive);
     }
 
-    public SkillCard(Expansion e, String name, BonusStats bonusStats, ActiveEffect active, String passive) {
-        super(e, name, CARD_TYPE, bonusStats, active, passive);
+    public SkillCard(Expansion e,
+                     String name,
+                     CardEffect passive) {
+        this(e, name, passive, null);
     }
 
     @Override
@@ -21,7 +25,6 @@ public final class SkillCard extends AbstractCard {
         return new ToStringBuilder(this)
                 .append("\n\tname", name)
                 .append("\n\texpansion", expansion)
-                .append("\n\tbonusStats", bonusStats)
                 .append("\n\tactive", active)
                 .append("\n\tpassive", passive)
                 .append("\n")
@@ -33,9 +36,8 @@ public final class SkillCard extends AbstractCard {
         return new SkillCard(
                 this.expansion,
                 this.name,
-                this.bonusStats,
-                this.active,
-                this.passive
+                this.passive,
+                this.active
         );
     }
 }

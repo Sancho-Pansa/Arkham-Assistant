@@ -1,27 +1,27 @@
 package io.sanchopansa.arkham.core.cards;
 
-import io.sanchopansa.arkham.core.ActiveEffect;
 import io.sanchopansa.arkham.core.Expansion;
 import org.apache.commons.lang3.builder.ToStringBuilder;
+
+import java.util.Optional;
 
 public final class Ally extends AbstractCard {
     private static final CardType CARD_TYPE = CardType.ALLY;
 
-    private final String onDraw;
-    private final String onDiscard;
+    private final CardEffect onDraw;
 
-    public Ally(Expansion e, String name, BonusStats bonusStats, ActiveEffect active, String passive, String onDraw, String onDiscard) {
-        super(e, name, CARD_TYPE, bonusStats, active, passive);
+    public Ally(Expansion e,
+                String name,
+                CardEffect active,
+                CardEffect passive,
+                CardEffect onDraw
+    ) {
+        super(e, name, CARD_TYPE, active, passive);
         this.onDraw = onDraw;
-        this.onDiscard = onDiscard;
     }
 
-    public String getOnDraw() {
-        return onDraw;
-    }
-
-    public String getOnDiscard() {
-        return onDiscard;
+    public Optional<CardEffect> getOnDraw() {
+        return Optional.ofNullable(onDraw);
     }
 
     @Override
@@ -29,11 +29,9 @@ public final class Ally extends AbstractCard {
         return new Ally(
                 this.expansion,
                 this.name,
-                this.bonusStats,
                 this.active,
                 this.passive,
-                this.onDraw,
-                this.onDiscard
+                this.onDraw
         );
     }
 
@@ -44,10 +42,8 @@ public final class Ally extends AbstractCard {
                 .append("\n\texpansion", expansion)
                 .append("\n\tcardType", cardType)
                 .append("\n\tonDraw", onDraw)
-                .append("\n\tonDiscard", onDiscard)
                 .append("\n\tactive", active)
                 .append("\n\tpassive", passive)
-                .append("\n\tbonusStats", bonusStats)
                 .append("\n")
                 .toString();
     }

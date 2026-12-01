@@ -1,51 +1,30 @@
 package io.sanchopansa.arkham.core.cards;
 
 import io.sanchopansa.arkham.core.AbstractGameElement;
-import io.sanchopansa.arkham.core.ActiveEffect;
 import io.sanchopansa.arkham.core.Expansion;
-import io.sanchopansa.arkham.core.Phase;
 
 import java.util.Objects;
+import java.util.Optional;
 
 public abstract class AbstractCard extends AbstractGameElement {
     protected final String name;
     protected final CardType cardType;
-    protected final ActiveEffect active;
-    protected final String passive;
-    protected final BonusStats bonusStats;
+    protected final CardEffect active;
+    protected final CardEffect passive;
 
     public AbstractCard(Expansion e, String name, CardType cardType) {
         super(e);
         this.name = name;
         this.cardType = cardType;
-        this.bonusStats = BonusStats.createBuilder().build();
         this.active = null;
         this.passive = null;
     }
 
-    public AbstractCard(Expansion e, String name, CardType cardType, BonusStats bonusStats, ActiveEffect active, String passive) {
+    public AbstractCard(Expansion e, String name, CardType cardType, CardEffect active, CardEffect passive) {
         super(e);
         this.name = name;
         this.cardType = cardType;
-        this.bonusStats = bonusStats;
         this.active = active;
-        this.passive = passive;
-    }
-
-    public AbstractCard(
-            Expansion e,
-            String name,
-            CardType cardType,
-            BonusStats bonusStats,
-            String active,
-            Phase phaseToUse,
-            String passive
-    ) {
-        super(e);
-        this.name = name;
-        this.cardType = cardType;
-        this.bonusStats = bonusStats;
-        this.active = new ActiveEffect(phaseToUse, active);
         this.passive = passive;
     }
 
@@ -59,16 +38,12 @@ public abstract class AbstractCard extends AbstractGameElement {
         return cardType;
     }
 
-    public ActiveEffect getActive() {
-        return active;
+    public Optional<CardEffect> getActive() {
+        return Optional.ofNullable(active);
     }
 
-    public String getPassive() {
-        return passive;
-    }
-
-    public BonusStats getBonusStats() {
-        return bonusStats;
+    public Optional<CardEffect> getPassive() {
+        return Optional.ofNullable(passive);
     }
 
     @Override
@@ -83,5 +58,4 @@ public abstract class AbstractCard extends AbstractGameElement {
     public int hashCode() {
         return Objects.hash(name, cardType);
     }
-
 }

@@ -1,12 +1,15 @@
 package io.sanchopansa.arkham.core.cards;
 
 import com.google.common.base.Enums;
-import io.sanchopansa.arkham.core.ActiveEffect;
 import io.sanchopansa.arkham.core.Expansion;
-import io.sanchopansa.arkham.core.Phase;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
-public abstract class AbstractItem extends AbstractCard {
+/**
+ * Абстрактный класс обозначающий "Предмет". Включает в себя Простые вещи, Уникальные вещи и Заклинания.
+ * <p>
+ * Хотя Заклинания немного отличаются, они считаются вещами в контексте потери, когда Сыщик теряет здоровье или рассудок
+ */
+public abstract sealed class AbstractItem extends AbstractCard permits CommonItem, UniqueItem, Spell {
     protected final int price;
     protected final ItemType itemType;
     protected final int hands;
@@ -14,51 +17,28 @@ public abstract class AbstractItem extends AbstractCard {
     public AbstractItem(Expansion e,
                         String name,
                         CardType cardType,
-                        BonusStats bonusStats,
+                        int price,
+                        ItemType itemType,
+                        int hands,
+                        CardEffect active,
+                        CardEffect passive
+    ) {
+        super(e, name, cardType, active, passive);
+        this.price = price;
+        this.itemType = itemType;
+        this.hands = hands;
+    }
+
+    public AbstractItem(Expansion e,
+                        String name,
+                        CardType cardType,
                         int price,
                         String itemType,
                         int hands,
-                        String active,
-                        Phase phaseToUse,
-                        String passive
+                        CardEffect active,
+                        CardEffect passive
     ) {
-        super(e, name, cardType, bonusStats, active, phaseToUse, passive);
-        this.price = price;
-        this.itemType = ItemType.from(itemType);
-        this.hands = hands;
-    }
-
-    public AbstractItem(Expansion e,
-                        String name,
-                        CardType cardType,
-                        BonusStats bonusStats,
-                        int price,
-                        ItemType itemType,
-                        int hands,
-                        String active,
-                        Phase phaseToUse,
-                        String passive
-    ) {
-        super(e, name, cardType, bonusStats, active, phaseToUse, passive);
-        this.price = price;
-        this.itemType = itemType;
-        this.hands = hands;
-    }
-
-    public AbstractItem(Expansion e,
-                        String name,
-                        CardType cardType,
-                        BonusStats bonusStats,
-                        int price,
-                        ItemType itemType,
-                        byte hands,
-                        ActiveEffect active,
-                        String passive
-    ) {
-        super(e, name, cardType, bonusStats, active, passive);
-        this.price = price;
-        this.itemType = itemType;
-        this.hands = hands;
+        this(e, name, cardType, price, ItemType.from(itemType), hands, active, passive);
     }
 
     public int getPrice() {
@@ -82,7 +62,6 @@ public abstract class AbstractItem extends AbstractCard {
                 .append("\n\tprice", price)
                 .append("\n\titemType", itemType)
                 .append("\n\thands", hands)
-                .append("\n\tstats", bonusStats)
                 .append("\n\tactive", active)
                 .append("\n\tpassive", passive)
                 .append("\n")

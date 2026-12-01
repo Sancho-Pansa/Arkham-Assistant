@@ -1,7 +1,6 @@
 package io.sanchopansa.arkham.core.cards;
 
 import io.sanchopansa.arkham.core.Expansion;
-import io.sanchopansa.arkham.core.Phase;
 
 public final class Spell extends AbstractItem {
     private static final CardType CARD_TYPE = CardType.SPELL;
@@ -16,11 +15,9 @@ public final class Spell extends AbstractItem {
                  int modifier,
                  int sanityCost,
                  int hands,
-                 Phase usablePhase,
-                 String description,
-                 String passive
+                 CardEffect active
     ) {
-        super(e, name, CARD_TYPE, BonusStats.createBuilder().build(), PRICE, ITEM_TYPE, hands, description, usablePhase, passive);
+        super(e, name, CARD_TYPE, PRICE, ITEM_TYPE, hands, active, null);
         this.modifier = modifier;
         this.sanityCost = sanityCost;
     }
@@ -41,9 +38,7 @@ public final class Spell extends AbstractItem {
                 this.modifier,
                 this.sanityCost,
                 this.hands,
-                this.active.usablePhase(),
-                this.active.description(),
-                this.passive
+                active
         );
     }
 }
