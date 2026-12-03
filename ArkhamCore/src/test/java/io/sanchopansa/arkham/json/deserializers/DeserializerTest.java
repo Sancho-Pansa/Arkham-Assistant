@@ -1,19 +1,18 @@
-package io.sanchopansa.arkham;
+package io.sanchopansa.arkham.json.deserializers;
 
 import com.google.common.reflect.TypeToken;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
+import io.sanchopansa.arkham.core.Expansion;
+import io.sanchopansa.arkham.core.Phase;
 import io.sanchopansa.arkham.core.cards.*;
 import io.sanchopansa.arkham.core.investigators.Investigator;
-import io.sanchopansa.arkham.json.deserializers.*;
 import io.sanchopansa.arkham.core.locations.Location;
 import io.sanchopansa.arkham.core.monsters.Ancient;
 import io.sanchopansa.arkham.core.monsters.Gate;
 import io.sanchopansa.arkham.core.monsters.Monster;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import java.io.IOException;
 import java.lang.reflect.Type;
@@ -26,6 +25,7 @@ import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -39,13 +39,14 @@ public class DeserializerTest {
     public void setUp() {
         gBuilder = new GsonBuilder();
     }
-    
+
     @AfterEach
     public void tearDown() {
         gBuilder = new GsonBuilder();
     }
 
     @Test
+    @DisplayName("Investigators")
     public void InvestigatorDeserializationTest() throws IOException, URISyntaxException {
         var investigatorCollection = new DeserializerTest()
                 .getStreamFromResourcesFile("Investigators.json")
@@ -56,26 +57,149 @@ public class DeserializerTest {
         Arrays.stream(investigators).forEach(System.out::println);
     }
 
-    @Test
-    public void CommonItemDeserializationTest() throws IOException, URISyntaxException {
-        var commonItemsJson = new DeserializerTest()
-                .getStreamFromResourcesFile("CommonItems.json")
-                .collect(Collectors.joining());
-        gBuilder.registerTypeAdapter(CommonItem.class, new CommonItemDeserializer());
-        var commonItems = gBuilder.create().fromJson(commonItemsJson, CommonItem[].class);
-        assertTrue(commonItems.length > 0, "Array of Common Items is not empty");
-        Arrays.stream(commonItems).forEach(System.out::println);
+    @Nested
+    @DisplayName("Common Items")
+    final class CommonItemDeserializerTest extends AbstractItemDeserializerTest<CommonItem> {
+
+        @Override
+        protected CommonItem[] deserializeItems() throws IOException, URISyntaxException {
+            String json;
+            try (var lines = getStreamFromResourcesFile("CommonItems.json")) {
+                json = lines.collect(Collectors.joining());
+            }
+
+            return new GsonBuilder()
+                    .registerTypeAdapter(CommonItem.class, new CommonItemDeserializer())
+                    .create()
+                    .fromJson(json, CommonItem[].class);
+        }
+
+        @Override
+        protected Set<Expansion> expectedExpansions() {
+            return Set.of(
+                    Expansion.VANILLA,
+                    Expansion.TLatT,
+                    Expansion.DUNWICH,
+                    Expansion.TKiY,
+                    Expansion.KINGSPORT
+            ); // Простые вещи есть только в этих дополнениях
+        }
+
+        @Override
+        protected Map<Expansion, Long> expectedCounts() {
+            return Map.of(
+                    Expansion.VANILLA, 22L,
+                    Expansion.TLatT, 4L,
+                    Expansion.DUNWICH, 10L,
+                    Expansion.TKiY, 8L,
+                    Expansion.KINGSPORT, 8L
+            );
+        }
+
+        @Test
+        void hasSomeItems() {
+            CommonItem reference1 = new CommonItem(Expansion.DUNWICH,
+                    "Кастет",
+                    3,
+                    "PHYSICAL",
+                    0,
+                    null,
+                    new CardEffect(
+                            null,
+                            Phase.ANY,
+                            BonusStats.createBuilder().combat(1).build()
+                    )
+
+            );
+            CommonItem reference2 = new CommonItem(
+                    Expansion.KINGSPORT,
+                    "Виски",
+                    1,
+                    "NONE",
+                    0,
+                    new CardEffect(
+                            "Задействуйте эту карту, чтобы сократить на 1 любую потерю рассудка вашим сыщиком.",
+                            Phase.ANY,
+                            BonusStats.ZERO
+                    ),
+                    null
+            );
+            assertTrue(Arrays.asList(items).contains(reference1));
+            assertTrue(Arrays.asList(items).contains(reference2));
+        }
     }
 
-    @Test
-    public void UniqueItemDeserializationTest() throws IOException, URISyntaxException {
-        var uniqueItemsJson = new DeserializerTest()
-                .getStreamFromResourcesFile("UniqueItems.json")
-                .collect(Collectors.joining());
-        gBuilder.registerTypeAdapter(UniqueItem.class, new UniqueItemDeserializer());
-        var uniqueItems = gBuilder.create().fromJson(uniqueItemsJson, UniqueItem[].class);
-        assertTrue(uniqueItems.length > 0, "Array of Unique Items is not empty");
-        Arrays.stream(uniqueItems).forEach(System.out::println);
+    @Nested
+    @DisplayName("Unique Items")
+    final class UniqueItemDeserializerTest extends AbstractItemDeserializerTest<UniqueItem> {
+
+        @Override
+        protected UniqueItem[] deserializeItems() throws IOException, URISyntaxException {
+            String json;
+            try (var lines = getStreamFromResourcesFile("UniqueItems.json")) {
+                json = lines.collect(Collectors.joining());
+            }
+
+            return new GsonBuilder()
+                    .registerTypeAdapter(UniqueItem.class, new UniqueItemDeserializer())
+                    .create()
+                    .fromJson(json, UniqueItem[].class);
+        }
+
+        @Override
+        protected Set<Expansion> expectedExpansions() {
+            return Set.of(
+                    Expansion.VANILLA,
+                    Expansion.TLatT,
+                    Expansion.DUNWICH,
+                    Expansion.TKiY,
+                    Expansion.KINGSPORT,
+                    Expansion.TBGotW
+            ); // Уникальные вещи есть только в этих дополнениях
+        }
+
+        @Override
+        protected Map<Expansion, Long> expectedCounts() {
+            return Map.of(
+                    Expansion.VANILLA, 26L,
+                    Expansion.TBGotW, 6L,
+                    Expansion.DUNWICH, 24L,
+                    Expansion.TKiY, 16L,
+                    Expansion.KINGSPORT, 7L,
+                    Expansion.TLatT, 4L
+            );
+        }
+
+        @Test
+        void hasSomeItems() {
+            AbstractItem reference1 = new UniqueItem(Expansion.VANILLA,
+                    "Знак Древних",
+                    5,
+                    "NONE",
+                    0,
+                    new CardEffect(
+                            "Закрывая врата, отдайте по 1 единице здоровья и рассудка, а эту карту уберите в коробку. Теперь вам не надо проверять навык и расходовать улики, чтобы закрыть и запечатать врата. Кроме того, снимите с трека на листе Древнего один жетон безысходности.",
+                            Phase.ARKHAM_ENCOUNTER,
+                            BonusStats.ZERO
+                    ),
+                    null
+            );
+            AbstractItem reference2 = new UniqueItem(
+                    Expansion.TKiY,
+                    "Алтарь Древнего Бога",
+                    5,
+                    "NONE",
+                    0,
+                    null,
+                    new CardEffect(
+                            "Получив эту карту, положите ее на любую улицу Аркхэма по своему выбору. Любой сыщик, закончивший движение на этой улице, может потратить здоровье в количестве, не превышающем значение его собранности. За каждое потраченное здоровье сыщик восстанавливает 1 рассудок.",
+                            Phase.ANY,
+                            BonusStats.ZERO
+                    )
+            );
+            assertTrue(Arrays.asList(items).contains(reference1));
+            assertTrue(Arrays.asList(items).contains(reference2));
+        }
     }
 
     @Test
@@ -86,7 +210,8 @@ public class DeserializerTest {
         gBuilder.registerTypeAdapter(Spell.class, new SpellDeserializer());
         var spells = gBuilder.create().fromJson(spellsJson, Spell[].class);
         assertTrue(spells.length > 0, "Array of Spells is not empty");
-        Arrays.stream(spells).forEach(System.out::println);
+
+
     }
 
     @Test
@@ -97,7 +222,7 @@ public class DeserializerTest {
         gBuilder.registerTypeAdapter(SkillCard.class, new SkillDeserializer());
         var skills = gBuilder.create().fromJson(skillsJson, SkillCard[].class);
         assertTrue(skills.length > 0, "Array of Skills is not empty");
-        Arrays.stream(skills).forEach(System.out::println);
+
     }
 
     @Test
@@ -108,7 +233,7 @@ public class DeserializerTest {
         gBuilder.registerTypeAdapter(Ally.class, new AllyDeserializer());
         var allies = gBuilder.create().fromJson(alliesJson, Ally[].class);
         assertTrue(allies.length > 0, "Array of Allies is not empty");
-        Arrays.stream(allies).forEach(System.out::println);
+
     }
 
     @Test
@@ -119,7 +244,7 @@ public class DeserializerTest {
         gBuilder.registerTypeAdapter(Monster.class, new MonsterDeserializer());
         var monsters = gBuilder.create().fromJson(monsterCollection, Monster[].class);
         assertTrue(monsters.length > 0);
-        Arrays.stream(monsters).forEach(System.out::println);
+
     }
 
     @Test
@@ -130,7 +255,7 @@ public class DeserializerTest {
         gBuilder.registerTypeAdapter(Gate.class, new GateDeserializer());
         var gates = gBuilder.create().fromJson(monsterCollection, Gate[].class);
         assertTrue(gates.length > 0);
-        Arrays.stream(gates).forEach(System.out::println);
+
     }
 
     @Test
@@ -147,7 +272,7 @@ public class DeserializerTest {
         gBuilder.registerTypeAdapter(Ancient.class, new AncientDeserializer(monsters));
         var ancients = gBuilder.create().fromJson(ancientCollection, Ancient[].class);
         assertTrue(ancients.length > 0);
-        Arrays.stream(ancients).forEach(System.out::println);
+
     }
 
     @Test
@@ -155,11 +280,12 @@ public class DeserializerTest {
         var monsterCollection = new DeserializerTest()
                 .getStreamFromResourcesFile("Monsters.json")
                 .collect(Collectors.joining());
-        java.lang.reflect.Type type = new TypeToken<Map<String, Integer>>(){ }.getType();
+        java.lang.reflect.Type type = new TypeToken<Map<String, Integer>>() {
+        }.getType();
         gBuilder.registerTypeAdapter(type, new CardCountDeserializer());
         Map<String, Integer> monsterCountMap = gBuilder.create().fromJson(monsterCollection, type);
         assertFalse(monsterCountMap.keySet().isEmpty());
-        System.out.println(monsterCountMap);
+
     }
 
     @Test
@@ -167,7 +293,8 @@ public class DeserializerTest {
         var locationJson = new DeserializerTest()
                 .getStreamFromResourcesFile("ArkhamMap.json")
                 .collect(Collectors.joining());
-        Type mapTypeToken = new TypeToken<Map<String, Location>>() {}.getType();
+        Type mapTypeToken = new TypeToken<Map<String, Location>>() {
+        }.getType();
         gBuilder.registerTypeAdapter(mapTypeToken, new LocationDeserializer());
         Gson gson = gBuilder.create();
 
@@ -187,7 +314,7 @@ public class DeserializerTest {
      */
     private Stream<String> getStreamFromResourcesFile(String filename) throws NullPointerException, IOException, URISyntaxException {
         URL resource = getClass().getClassLoader().getResource(filename);
-        if (resource == null) {
+        if(resource == null) {
             throw new IOException("Requested file was not found!");
         }
         Path p = Paths.get(resource.toURI());
