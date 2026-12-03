@@ -10,10 +10,10 @@ public final class UniqueItem extends AbstractItem {
                       int price,
                       ItemType itemType,
                       int hands,
-                      CardEffect passive,
-                      CardEffect active
+                      CardEffect active,
+                      CardEffect passive
     ) {
-        super(e, name, CARD_TYPE, price, itemType, hands, passive, active);
+        super(e, name, CARD_TYPE, price, itemType, hands, active, passive);
     }
 
     public UniqueItem(Expansion e,
@@ -21,10 +21,10 @@ public final class UniqueItem extends AbstractItem {
                       int price,
                       String itemType,
                       int hands,
-                      CardEffect passive,
-                      CardEffect active
+                      CardEffect active,
+                      CardEffect passive
     ) {
-        super(e, name, CARD_TYPE, price, itemType, hands, passive, active);
+        super(e, name, CARD_TYPE, price, itemType, hands, active, passive);
     }
 
     @Override
