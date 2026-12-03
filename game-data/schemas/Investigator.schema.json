@@ -43,7 +43,7 @@
                 "type": "string"
               },
               "phase": {
-                "$ref": "ExpansionsCode.schema.json"
+                "$ref": "Phases.schema.json"
               }
             },
             "required": [
@@ -195,10 +195,10 @@
         "cultist": {
           "type": "boolean"
         },
-        "sheriff": {
+        "loan": {
           "type": "boolean"
         },
-        "loan": {
+        "allowedLoan": {
           "type": "boolean"
         },
         "monsters": {

@@ -940,7 +940,6 @@
     "retainer": false,
     "loan": false,
     "cultist": false,
-    "sheriff": false,
     "possessions": {
       "money": 4,
       "clues": 2,
@@ -2073,6 +2072,7 @@
     "blessing": 0,
     "retainer": false,
     "loan": false,
+    "allowedLoan": false,
     "cultist": false,
     "sheriff": false,
     "possessions": {

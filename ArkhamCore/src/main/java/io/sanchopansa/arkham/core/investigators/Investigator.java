@@ -497,15 +497,6 @@ public class Investigator extends AbstractGameElement {
         return sb.toString();
     }
 
-    /**
-     * Троичное состояние Благословения у игрока
-     */
-    private enum Blessing {
-        NONE,    // Нет эффекта
-        BLESSED, // Благословлен
-        CURSED   // Проклят
-    }
-
     public record Ability(String name, String description, Phase phase) {
         @Override
         public String toString() {

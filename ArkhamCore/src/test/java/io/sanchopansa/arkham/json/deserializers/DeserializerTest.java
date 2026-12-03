@@ -8,6 +8,7 @@ import io.sanchopansa.arkham.core.Expansion;
 import io.sanchopansa.arkham.core.Phase;
 import io.sanchopansa.arkham.core.cards.*;
 import io.sanchopansa.arkham.core.investigators.Investigator;
+import io.sanchopansa.arkham.core.investigators.InvestigatorDefinition;
 import io.sanchopansa.arkham.core.locations.Location;
 import io.sanchopansa.arkham.core.monsters.Ancient;
 import io.sanchopansa.arkham.core.monsters.Gate;
@@ -55,6 +56,22 @@ public class DeserializerTest {
         var investigators = gBuilder.create().fromJson(investigatorCollection, Investigator[].class);
         assertTrue(investigators.length > 0, "Array of investigators is not empty");
         Arrays.stream(investigators).forEach(System.out::println);
+    }
+
+    @Test
+    @DisplayName("Investigator Definitions")
+    public void InvestigatorDefinitionDeserializerTest() throws IOException, URISyntaxException {
+        String json;
+        try (var lines = getStreamFromResourcesFile("Investigators.json")) {
+            json = lines.collect(Collectors.joining());
+        }
+
+        var definitions = new GsonBuilder()
+                .registerTypeAdapter(InvestigatorDefinition.class, new InvestigatorDefinitionDeserializer())
+                .create()
+                .fromJson(json, InvestigatorDefinition[].class);
+
+        assertTrue(definitions.length > 0);
     }
 
     @Nested
