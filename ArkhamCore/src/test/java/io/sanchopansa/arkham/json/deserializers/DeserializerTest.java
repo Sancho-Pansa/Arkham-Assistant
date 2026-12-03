@@ -62,7 +62,7 @@ public class DeserializerTest {
     final class CommonItemDeserializerTest extends AbstractItemDeserializerTest<CommonItem> {
 
         @Override
-        protected CommonItem[] deserializeItems() throws IOException, URISyntaxException {
+        protected CommonItem[] deserializeCards() throws IOException, URISyntaxException {
             String json;
             try (var lines = getStreamFromResourcesFile("CommonItems.json")) {
                 json = lines.collect(Collectors.joining());
@@ -124,8 +124,8 @@ public class DeserializerTest {
                     ),
                     null
             );
-            assertTrue(Arrays.asList(items).contains(reference1));
-            assertTrue(Arrays.asList(items).contains(reference2));
+            assertTrue(Arrays.asList(cards).contains(reference1));
+            assertTrue(Arrays.asList(cards).contains(reference2));
         }
     }
 
@@ -134,7 +134,7 @@ public class DeserializerTest {
     final class UniqueItemDeserializerTest extends AbstractItemDeserializerTest<UniqueItem> {
 
         @Override
-        protected UniqueItem[] deserializeItems() throws IOException, URISyntaxException {
+        protected UniqueItem[] deserializeCards() throws IOException, URISyntaxException {
             String json;
             try (var lines = getStreamFromResourcesFile("UniqueItems.json")) {
                 json = lines.collect(Collectors.joining());
@@ -197,43 +197,136 @@ public class DeserializerTest {
                             BonusStats.ZERO
                     )
             );
-            assertTrue(Arrays.asList(items).contains(reference1));
-            assertTrue(Arrays.asList(items).contains(reference2));
+            assertTrue(Arrays.asList(cards).contains(reference1));
+            assertTrue(Arrays.asList(cards).contains(reference2));
         }
     }
 
-    @Test
-    public void SpellsDeserializationTest() throws IOException, URISyntaxException {
-        var spellsJson = new DeserializerTest()
-                .getStreamFromResourcesFile("Spells.json")
-                .collect(Collectors.joining());
-        gBuilder.registerTypeAdapter(Spell.class, new SpellDeserializer());
-        var spells = gBuilder.create().fromJson(spellsJson, Spell[].class);
-        assertTrue(spells.length > 0, "Array of Spells is not empty");
+    @Nested
+    @DisplayName("Spells")
+    final class SpellDeserializerTest extends AbstractCardDeserializerTest<Spell> {
 
+        @Override
+        protected Spell[] deserializeCards() throws IOException, URISyntaxException {
+            String json;
+            try (var lines = getStreamFromResourcesFile("Spells.json")) {
+                json = lines.collect(Collectors.joining());
+            }
 
+            return new GsonBuilder()
+                    .registerTypeAdapter(Spell.class, new SpellDeserializer())
+                    .create()
+                    .fromJson(json, Spell[].class);
+        }
+
+        @Override
+        protected Set<Expansion> expectedExpansions() {
+            return Set.of(
+                    Expansion.VANILLA,
+                    Expansion.TLatT,
+                    Expansion.CotDP,
+                    Expansion.DUNWICH,
+                    Expansion.TKiY,
+                    Expansion.KINGSPORT,
+                    Expansion.TBGotW
+            );
+        }
+
+        @Override
+        protected Map<Expansion, Long> expectedCounts() {
+            return Map.of(
+                    Expansion.VANILLA, 11L,
+                    Expansion.TLatT, 6L,
+                    Expansion.CotDP, 7L,
+                    Expansion.DUNWICH, 10L,
+                    Expansion.TKiY, 6L,
+                    Expansion.KINGSPORT, 4L,
+                    Expansion.TBGotW, 3L
+            );
+        }
+
+        @Test
+        void handsHaveCorrectRange() {
+            Arrays.stream(cards).forEach(item -> {
+                assertTrue(item.getHands() >= 0 && item.getHands() < 3, item.getName());
+            });
+        }
     }
 
-    @Test
-    public void SkillsDeserializationTest() throws IOException, URISyntaxException {
-        var skillsJson = new DeserializerTest()
-                .getStreamFromResourcesFile("Skills.json")
-                .collect(Collectors.joining());
-        gBuilder.registerTypeAdapter(SkillCard.class, new SkillDeserializer());
-        var skills = gBuilder.create().fromJson(skillsJson, SkillCard[].class);
-        assertTrue(skills.length > 0, "Array of Skills is not empty");
+    @Nested
+    @DisplayName("Skills")
+    final class SkillDeserializerTest extends AbstractCardDeserializerTest<SkillCard> {
 
+        @Override
+        protected SkillCard[] deserializeCards() throws IOException, URISyntaxException {
+            String json;
+            try (var lines = getStreamFromResourcesFile("Skills.json")) {
+                json = lines.collect(Collectors.joining());
+            }
+
+            return new GsonBuilder()
+                    .registerTypeAdapter(SkillCard.class, new SkillDeserializer())
+                    .create()
+                    .fromJson(json, SkillCard[].class);
+        }
+
+        @Override
+        protected Set<Expansion> expectedExpansions() {
+            return Set.of(
+                    Expansion.VANILLA,
+                    Expansion.DUNWICH,
+                    Expansion.KINGSPORT,
+                    Expansion.MISKATONIC
+            );
+        }
+
+        @Override
+        protected Map<Expansion, Long> expectedCounts() {
+            return Map.of(
+                    Expansion.VANILLA, 10L,
+                    Expansion.DUNWICH, 11L,
+                    Expansion.KINGSPORT, 12L,
+                    Expansion.MISKATONIC, 7L
+            );
+        }
     }
 
-    @Test
-    public void AlliesDeserializationTest() throws IOException, URISyntaxException {
-        var alliesJson = new DeserializerTest()
-                .getStreamFromResourcesFile("Allies.json")
-                .collect(Collectors.joining());
-        gBuilder.registerTypeAdapter(Ally.class, new AllyDeserializer());
-        var allies = gBuilder.create().fromJson(alliesJson, Ally[].class);
-        assertTrue(allies.length > 0, "Array of Allies is not empty");
+    @Nested
+    @DisplayName("Allies")
+    final class AllyDeserializerTest extends AbstractCardDeserializerTest<Ally> {
 
+        @Override
+        protected Ally[] deserializeCards() throws IOException, URISyntaxException {
+            String json;
+            try (var lines = getStreamFromResourcesFile("Allies.json")) {
+                json = lines.collect(Collectors.joining());
+            }
+
+            return new GsonBuilder()
+                    .registerTypeAdapter(Ally.class, new AllyDeserializer())
+                    .create()
+                    .fromJson(json, Ally[].class);
+        }
+
+        @Override
+        protected Set<Expansion> expectedExpansions() {
+            return Set.of(
+                    Expansion.VANILLA,
+                    Expansion.DUNWICH,
+                    Expansion.KINGSPORT,
+                    Expansion.CotDP
+            );
+        }
+
+        @Override
+        protected Map<Expansion, Long> expectedCounts() {
+            return Map.of(
+                    Expansion.VANILLA, 11L,
+                    Expansion.DUNWICH, 5L,
+                    Expansion.KINGSPORT, 11L,
+                    Expansion.CotDP, 7L
+            );
+        }
     }
 
     @Test
@@ -284,7 +377,7 @@ public class DeserializerTest {
         }.getType();
         gBuilder.registerTypeAdapter(type, new CardCountDeserializer());
         Map<String, Integer> monsterCountMap = gBuilder.create().fromJson(monsterCollection, type);
-        assertFalse(monsterCountMap.keySet().isEmpty());
+        assertFalse(monsterCountMap.isEmpty());
 
     }
 
