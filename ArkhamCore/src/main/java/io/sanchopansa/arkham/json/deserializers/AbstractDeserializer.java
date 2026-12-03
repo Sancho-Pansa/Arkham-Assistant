@@ -1,33 +1,35 @@
 package io.sanchopansa.arkham.json.deserializers;
 
 import com.google.gson.JsonObject;
+import io.sanchopansa.arkham.core.Phase;
 import io.sanchopansa.arkham.core.cards.BonusStats;
+import io.sanchopansa.arkham.core.cards.CardEffect;
 
 public abstract class AbstractDeserializer {
     /**
      * Производит десериализацию указанного поля в JSON-объекте, если указанное поле существует.
      * Если не существует, вернет предписанное значение.
      *
-     * @param jsonObj Экземпляр JSONObject
+     * @param jsonObject Экземпляр JSONObject
      * @param field   Имя-ключ поля JSON'а
      * @param or      Резервное значение, если у указанного ключа нет значения.
      * @return Число из JSON, либо резервное значение
      */
-    protected int optionallyDeserialize(JsonObject jsonObj, String field, int or) {
-        return jsonObj.has(field) ? jsonObj.get(field).getAsInt() : or;
+    protected int optionallyDeserialize(JsonObject jsonObject, String field, int or) {
+        return jsonObject.has(field) ? jsonObject.get(field).getAsInt() : or;
     }
 
     /**
      * Производит десериализацию указанного поля в JSON-объекте, если указанное поле существует.
      * Если не существует, вернет предписанное значение.
      *
-     * @param jsonObj Экземпляр JSONObject
+     * @param jsonObject Экземпляр JSONObject
      * @param field   Имя-ключ поля JSON'а
      * @param or      Резервное значение, если у указанного ключа нет значения.
      * @return Строка из JSON, либо резервное значение
      */
-    protected String optionallyDeserialize(JsonObject jsonObj, String field, String or) {
-        return jsonObj.has(field) ? jsonObj.get(field).getAsString() : or;
+    protected String optionallyDeserialize(JsonObject jsonObject, String field, String or) {
+        return jsonObject.has(field) ? jsonObject.get(field).getAsString() : or;
     }
 
     protected BonusStats optionallyDeserialize(JsonObject jsonObj, String field) {
@@ -51,7 +53,26 @@ public abstract class AbstractDeserializer {
 
             return statsBuilder.build();
         } else {
-            return BonusStats.createBuilder().build();
+            return BonusStats.ZERO;
         }
+    }
+
+    /**
+     * Десериализация JSON, обозначающего эффект карты (Effect.schema.json);
+     * <p>
+     * Эффект карты может иметь описание, допустимую фазу и/или набор бонусов
+     * @param jsonObject Экземпляр JSONObject
+     * @param field Имя-ключ поля JSON
+     * @return Экземпляр класса CardEffect или null
+     */
+    protected CardEffect deserializeOrNull(JsonObject jsonObject, String field) {
+        if (!jsonObject.has(field)) {
+            return null;
+        }
+        JsonObject effectJson = jsonObject.getAsJsonObject(field);
+        String description = optionallyDeserialize(effectJson, "description", "");
+        Phase phase = effectJson.has("phase") ? Phase.from(effectJson.get("phase").getAsString()) : Phase.ANY;
+        BonusStats bonuses = optionallyDeserialize(effectJson, "bonuses");
+        return new CardEffect(description, phase, bonuses);
     }
 }

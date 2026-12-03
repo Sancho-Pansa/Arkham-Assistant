@@ -2,11 +2,9 @@ package io.sanchopansa.arkham.json.deserializers;
 
 import com.google.gson.*;
 import io.sanchopansa.arkham.core.Expansion;
-import io.sanchopansa.arkham.core.Phase;
 import io.sanchopansa.arkham.core.cards.*;
 
 import java.lang.reflect.Type;
-import java.util.Optional;
 
 public sealed class ItemDeserializerBridge extends AbstractDeserializer implements JsonDeserializer<AbstractItem>
         permits SpellDeserializer, CommonItemDeserializer, UniqueItemDeserializer {
@@ -24,26 +22,17 @@ public sealed class ItemDeserializerBridge extends AbstractDeserializer implemen
         String itemType = optionallyDeserialize(jsonAbstractItem, "itemType", "NONE");
         int hands = optionallyDeserialize(jsonAbstractItem, "hands", 0);
         int cost = optionallyDeserialize(jsonAbstractItem, "cost", 0);
-        String passive = optionallyDeserialize(jsonAbstractItem, "passive", "");
-        Phase usablePhase = Phase.ANY;
-        String activeDescription = "";
-
-        BonusStats stats = optionallyDeserialize(jsonAbstractItem, "stats");
-
-        Optional<JsonObject> active = Optional.ofNullable(jsonAbstractItem.getAsJsonObject("active"));
-        if(active.isPresent()) {
-            usablePhase = Phase.from(active.get().get("phase").getAsString());
-            activeDescription = active.get().get("description").getAsString();
-        }
+        CardEffect active = deserializeOrNull(jsonAbstractItem, "active");
+        CardEffect passive = deserializeOrNull(jsonAbstractItem, "passive");
 
         if(itemClass.getName().equals(CommonItem.class.getName())) {
-            return new CommonItem(e, name, cost, itemType, hands, stats, activeDescription, usablePhase, passive);
+            return new CommonItem(e, name, cost, itemType, hands, active, passive);
         } else if(itemClass.getName().equals(UniqueItem.class.getName())) {
-            return new UniqueItem(e, name, cost, itemType, hands, stats, activeDescription, usablePhase, passive);
+            return new UniqueItem(e, name, cost, itemType, hands, active, passive);
         } else if(itemClass.getName().equals(Spell.class.getName())) {
             int modifier = jsonAbstractItem.get("modifier").getAsInt();
             int sanityCost = jsonAbstractItem.get("sanityCost").getAsInt();
-            return new Spell(e, name, modifier, sanityCost, hands, usablePhase, activeDescription, passive);
+            return new Spell(e, name, modifier, sanityCost, hands, active);
         } else {
             return null;
         }
