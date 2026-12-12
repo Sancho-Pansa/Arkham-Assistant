@@ -76,6 +76,24 @@ public final class Investigator extends AbstractGameElement {
         this.abilities = abilities;
     }
 
+    public Investigator(InvestigatorDefinition definition) {
+        this(
+                definition.expansion(), definition.name(), definition.title(),
+                definition.stamina(), definition.sanity(),
+                definition.speedSneak().minBlue(), definition.speedSneak().maxRed(),
+                definition.fightWill().minBlue(), definition.fightWill().maxRed(),
+                definition.loreLuck().minBlue(), definition.loreLuck().maxRed(),
+                definition.focus(), definition.abilities()
+        );
+        this.blessing = definition.blessing();
+        this.hasRetainer = definition.retainer();
+        this.hasLoan = definition.hasLoan();
+        this.canLoan = definition.canLoan();
+        this.silverTwilight = definition.cultist();
+        this.money = definition.startingProperty().money();
+        this.clueTokens = definition.startingProperty().clues();
+    }
+
     public String getName() {
         return name;
     }

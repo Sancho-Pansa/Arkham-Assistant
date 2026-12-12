@@ -1,5 +1,7 @@
 package io.sanchopansa.arkham.android.ui.screens
 
+import androidx.annotation.StringRes
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -25,12 +27,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.sanchopansa.arkham.android.R
-import io.sanchopansa.arkham.android.ui.models.InvestigatorUi
 import io.sanchopansa.arkham.core.Phase
+import io.sanchopansa.arkham.core.investigators.InvestigatorDefinition
+import io.sanchopansa.arkham.core.investigators.SkillRecord
 
 @Composable
 fun InvestigatorDetails(
-    investigator: InvestigatorUi,
+    investigator: InvestigatorDefinition,
     onSelect: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
@@ -58,18 +61,21 @@ fun InvestigatorDetails(
                     stringResource(R.string.investigator_skills),
                     style = MaterialTheme.typography.titleLarge
                 )
-                listOf(
+                SkillTable(
                     investigator.speedSneak,
+                    R.string.skill_speed,
+                    R.string.skill_sneak
+                )
+                SkillTable(
                     investigator.fightWill,
-                    investigator.loreLuck
-                ).forEach { skill ->
-                    BlueRedTable(
-                        skill.topLabel,
-                        skill.topValue,
-                        skill.bottomLabel,
-                        skill.bottomValue
-                    )
-                }
+                    R.string.skill_fight,
+                    R.string.skill_will
+                )
+                SkillTable(
+                    investigator.loreLuck,
+                    R.string.skill_lore,
+                    R.string.skill_luck
+                )
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -77,8 +83,8 @@ fun InvestigatorDetails(
                     stringResource(R.string.investigator_possessions),
                     style = MaterialTheme.typography.titleLarge
                 )
-                Text(stringResource(R.string.investigator_money, investigator.money))
-                Text(stringResource(R.string.investigator_clues, investigator.clueTokens))
+                Text(stringResource(R.string.investigator_money, investigator.startingProperty.money))
+                Text(stringResource(R.string.investigator_clues, investigator.startingProperty.clues))
                 Text(stringResource(R.string.investigator_resources_placeholder))
             }
 
@@ -127,12 +133,13 @@ fun InvestigatorDetails(
 }
 
 @Composable
-private fun BlueRedTable(
-    blueLabel: String, blueRange: Int,
-    redLabel: String, redRange: Int
+private fun SkillTable(
+    skill: SkillRecord,
+    @StringRes blueLabel: Int,
+    @StringRes redLabel: Int
 ) {
-    TableRow(blueLabel, blueRange, 1, Modifier, Color.Blue)
-    TableRow(redLabel, redRange, -1,Modifier, Color.Red)
+    TableRow(stringResource(blueLabel), skill.minBlue, 1, Modifier, Color.Blue)
+    TableRow(stringResource(redLabel), skill.maxRed, -1, Modifier, Color.Red)
     Spacer(Modifier.height(5.dp))
 }
 

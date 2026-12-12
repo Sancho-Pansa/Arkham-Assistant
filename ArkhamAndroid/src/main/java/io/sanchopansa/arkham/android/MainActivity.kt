@@ -25,7 +25,6 @@ import io.sanchopansa.arkham.android.ui.screens.InvestigatorSelection
 import io.sanchopansa.arkham.android.ui.screens.PlayerSaveSelect
 import io.sanchopansa.arkham.android.ui.screens.SelectModeMenu
 import io.sanchopansa.arkham.android.ui.theme.AndroidTheme
-import io.sanchopansa.arkham.android.ui.toUiModel
 
 class MainActivity : ComponentActivity() {
 
@@ -84,7 +83,7 @@ class MainActivity : ComponentActivity() {
                         }
 
                         is PlayerSheetUiState.ExaminingInvestigator -> InvestigatorDetails(
-                            investigator = state.investigator.toUiModel(),
+                            investigator = state.investigator,
                             onSelect = playerVm::selectInvestigator,
                             onBack = playerVm::returnToInvestigatorList,
                             modifier = contentModifier

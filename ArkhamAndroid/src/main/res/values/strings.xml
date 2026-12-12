@@ -13,6 +13,12 @@
     <string name="investigator_resources_placeholder">Ресурсы — (TODO)</string>
     <string name="investigator_location_placeholder">Стартовая локация — (TODO)</string>
     <string name="investigator_skills">Навыки</string>
+    <string name="skill_speed">Скорость</string>
+    <string name="skill_sneak">Скрытность</string>
+    <string name="skill_fight">Сила</string>
+    <string name="skill_will">Воля</string>
+    <string name="skill_lore">Знания</string>
+    <string name="skill_luck">Удача</string>
     <string name="investigator_ability">Умения</string>
     <string name="investigator_ability_description">%1$s: %2$s</string>
     <string name="phase_upkeep">Передышка</string>

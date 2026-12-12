@@ -9,6 +9,7 @@ import io.sanchopansa.arkham.api.JsonSource
 import io.sanchopansa.arkham.core.Phase
 import io.sanchopansa.arkham.core.PlayerSession
 import io.sanchopansa.arkham.core.investigators.Investigator
+import io.sanchopansa.arkham.core.investigators.InvestigatorDefinition
 import io.sanchopansa.arkham.json.JsonExtractor
 import org.json.JSONArray
 import org.json.JSONObject
@@ -50,8 +51,8 @@ class PlayerSheetVm : ViewModel() {
         try {
             val snapshot = checkNotNull(store?.read()) { "Сохранение не найдено" }
             val name = snapshot.getString("investigator")
-            val player = readInvestigators(source).single { it.name == name }
-            openSession(player, snapshot)
+            val definition = readInvestigatorDefinitions(source).single { it.name == name }
+            openSession(Investigator(definition), snapshot)
         } catch (e: Exception) {
             reportSessionLoadError(e)
             uiState = PlayerSheetUiState.SessionLoadFailed
@@ -64,22 +65,22 @@ class PlayerSheetVm : ViewModel() {
         ) return
 
         uiState = try {
-            PlayerSheetUiState.SelectingInvestigator(readInvestigators(source).sortedBy { it.name })
+            PlayerSheetUiState.SelectingInvestigator(readInvestigatorDefinitions(source).sortedBy { it.name })
         } catch (e: Exception) {
             Log.e("PlayerSheetVm", "Failed to load investigators", e)
             PlayerSheetUiState.InvestigatorLoadFailed
         }
     }
 
-    private fun readInvestigators(source: JsonSource): Set<Investigator> =
-        JsonExtractor(source).extractInvestigatorsFromJson("Investigators.json").also {
+    private fun readInvestigatorDefinitions(source: JsonSource): List<InvestigatorDefinition> =
+        JsonExtractor(source).extractInvestigatorDefinitionsFromJson("Investigators.json").also {
             check(it.isNotEmpty()) { "Investigators.json is empty" }
         }
 
-    fun examineInvestigator(player: Investigator, scrollIndex: Int, scrollOffset: Int) {
+    fun examineInvestigator(definition: InvestigatorDefinition, scrollIndex: Int, scrollOffset: Int) {
         val selection = uiState as? PlayerSheetUiState.SelectingInvestigator ?: return
         uiState = PlayerSheetUiState.ExaminingInvestigator(
-            player,
+            definition,
             selection.copy(
                 firstVisibleItemIndex = scrollIndex,
                 firstVisibleItemScrollOffset = scrollOffset
@@ -94,7 +95,7 @@ class PlayerSheetVm : ViewModel() {
 
     fun selectInvestigator() {
         val examination = uiState as? PlayerSheetUiState.ExaminingInvestigator ?: return
-        openSession(examination.investigator, null)
+        openSession(Investigator(examination.investigator), null)
     }
 
     fun loadInvestigator(player: Investigator, storage: PlayerSessionStore? = null) {

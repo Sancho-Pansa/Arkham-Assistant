@@ -51,6 +51,10 @@ class InvestigatorSelectionTest {
             scenario.recreate()
             compose.onNodeWithText("Аманда Шарп").assertExists()
             compose.onNodeWithText("Боб Дженкинс").performClick()
+            compose.onNodeWithText("Здоровье — 6").assertExists()
+            compose.onNodeWithText("Скорость").assertExists()
+            compose.onNodeWithText("Скрытность").assertExists()
+            compose.onNodeWithText("Выбрать").performClick()
             compose.onNodeWithText("Начальная расстановка").assertExists()
             compose.onAllNodesWithContentDescription("Minus Sign")[0].performClick()
 
@@ -69,6 +73,7 @@ class InvestigatorSelectionTest {
             compose.onNodeWithText("Режим игрока").performClick()
             compose.onNodeWithText("Начать новую партию").performClick()
             compose.onNodeWithText("Боб Дженкинс").performClick()
+            compose.onNodeWithText("Выбрать").performClick()
             compose.onNodeWithText("Начать игру").performClick()
         }
 

@@ -1,7 +1,7 @@
 package io.sanchopansa.arkham.android.ui
 
 import io.sanchopansa.arkham.android.ui.models.InvestigatorUi
-import io.sanchopansa.arkham.core.investigators.Investigator
+import io.sanchopansa.arkham.core.investigators.InvestigatorDefinition
 
 sealed interface PlayerSheetUiState {
     object Loading : PlayerSheetUiState
@@ -10,13 +10,13 @@ sealed interface PlayerSheetUiState {
     object SessionLoadFailed : PlayerSheetUiState
     object InvestigatorLoadFailed : PlayerSheetUiState
     data class SelectingInvestigator(
-        val investigators: List<Investigator>,
+        val investigators: List<InvestigatorDefinition>,
         val firstVisibleItemIndex: Int = 0,
         val firstVisibleItemScrollOffset: Int = 0
     ) : PlayerSheetUiState
 
     data class ExaminingInvestigator(
-        val investigator: Investigator,
+        val investigator: InvestigatorDefinition,
         val selection: SelectingInvestigator
     ) : PlayerSheetUiState
 

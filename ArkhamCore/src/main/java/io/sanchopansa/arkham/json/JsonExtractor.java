@@ -25,6 +25,7 @@ import java.util.Set;
 import io.sanchopansa.arkham.api.JsonSource;
 import io.sanchopansa.arkham.core.cards.AbstractCard;
 import io.sanchopansa.arkham.core.investigators.Investigator;
+import io.sanchopansa.arkham.core.investigators.InvestigatorDefinition;
 import io.sanchopansa.arkham.core.locations.Location;
 import io.sanchopansa.arkham.core.monsters.Ancient;
 import io.sanchopansa.arkham.core.monsters.Gate;
@@ -33,6 +34,7 @@ import io.sanchopansa.arkham.json.deserializers.AncientDeserializer;
 import io.sanchopansa.arkham.json.deserializers.CardCountDeserializer;
 import io.sanchopansa.arkham.json.deserializers.GateDeserializer;
 import io.sanchopansa.arkham.json.deserializers.InvestigatorDeserializer;
+import io.sanchopansa.arkham.json.deserializers.InvestigatorDefinitionDeserializer;
 import io.sanchopansa.arkham.json.deserializers.LocationDeserializer;
 import io.sanchopansa.arkham.json.deserializers.MonsterDeserializer;
 
@@ -66,6 +68,16 @@ public class JsonExtractor {
         ) {
             gBuilder.registerTypeAdapter(Investigator.class, new InvestigatorDeserializer());
             return new HashSet<>(Arrays.asList(gBuilder.create().fromJson(reader, Investigator[].class)));
+        }
+    }
+
+    public List<InvestigatorDefinition> extractInvestigatorDefinitionsFromJson(String filename) throws IOException {
+        try (
+                InputStream is = source.openGameData(filename);
+                Reader reader = new InputStreamReader(is, StandardCharsets.UTF_8)
+        ) {
+            gBuilder.registerTypeAdapter(InvestigatorDefinition.class, new InvestigatorDefinitionDeserializer());
+            return Arrays.asList(gBuilder.create().fromJson(reader, InvestigatorDefinition[].class));
         }
     }
 
