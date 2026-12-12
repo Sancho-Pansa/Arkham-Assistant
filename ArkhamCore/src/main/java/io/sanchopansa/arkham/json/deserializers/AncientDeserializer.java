@@ -31,8 +31,8 @@ public final class AncientDeserializer extends AbstractDeserializer implements J
         Expansion e = Expansion.fromString(jsonAncient.get("expansion").getAsString());
         int doomTrack = jsonAncient.get("doomTrack").getAsInt();
         int combat = jsonAncient.get("combat").getAsInt();
-        String battleStart = optionallyDeserialize(jsonAncient, "battleStart", "");
-        String attackDescription = optionallyDeserialize(jsonAncient, "attackDescription", "");
+        String battleStart = optionallyDeserializeString(jsonAncient, "battleStart", "");
+        String attackDescription = optionallyDeserializeString(jsonAncient, "attackDescription", "");
 
         JsonObject powerJson = jsonAncient.get("power").getAsJsonObject();
         String powerName = powerJson.get("name").getAsString();

@@ -20,20 +20,20 @@ public class MonsterDeserializer extends AbstractDeserializer implements JsonDes
 
         String name = jsonMonster.get("name").getAsString();
         Expansion e = Expansion.fromString(jsonMonster.get("expansion").getAsString());
-        String monsterType = optionallyDeserialize(jsonMonster, "type", "NORMAL");
+        String monsterType = optionallyDeserializeString(jsonMonster, "type", "NORMAL");
         String behavior = jsonMonster.get("movement").getAsString();
         String symbol = jsonMonster.get("symbol").getAsString();
-        String flavor = optionallyDeserialize(jsonMonster, "flavor", "");
+        String flavor = optionallyDeserializeString(jsonMonster, "flavor", "");
 
         JsonObject stats = jsonMonster.getAsJsonObject("stats");
         int awareness = stats.get("awareness").getAsInt();
         int health = stats.get("hp").getAsInt();
-        int horrorDamage = optionallyDeserialize(stats, "horrorDamage", 0);
-        int combatDamage = optionallyDeserialize(stats, "combatDamage", 0);
-        int horrorRating = optionallyDeserialize(stats, "horrorRating", 0);
-        int combatRating = optionallyDeserialize(stats, "combatRating", 0);
-        int overwhelming = optionallyDeserialize(stats, "overwhelming", 0);
-        int nightmarish = optionallyDeserialize(stats, "nightmarish", 0);
+        int horrorDamage = optionallyDeserializeInt(stats, "horrorDamage", 0);
+        int combatDamage = optionallyDeserializeInt(stats, "combatDamage", 0);
+        int horrorRating = optionallyDeserializeInt(stats, "horrorRating", 0);
+        int combatRating = optionallyDeserializeInt(stats, "combatRating", 0);
+        int overwhelming = optionallyDeserializeInt(stats, "overwhelming", 0);
+        int nightmarish = optionallyDeserializeInt(stats, "nightmarish", 0);
         List<String> abilities = jsonMonster
                 .get("abilities")
                 .getAsJsonArray()

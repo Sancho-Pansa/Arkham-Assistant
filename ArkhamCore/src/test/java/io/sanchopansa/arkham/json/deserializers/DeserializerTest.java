@@ -7,8 +7,10 @@ import com.google.gson.JsonElement;
 import io.sanchopansa.arkham.core.Expansion;
 import io.sanchopansa.arkham.core.Phase;
 import io.sanchopansa.arkham.core.cards.*;
+import io.sanchopansa.arkham.core.investigators.Blessing;
 import io.sanchopansa.arkham.core.investigators.Investigator;
 import io.sanchopansa.arkham.core.investigators.InvestigatorDefinition;
+import io.sanchopansa.arkham.core.investigators.StartingProperty;
 import io.sanchopansa.arkham.core.locations.Location;
 import io.sanchopansa.arkham.core.monsters.Ancient;
 import io.sanchopansa.arkham.core.monsters.Gate;
@@ -23,15 +25,11 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class DeserializerTest {
     static GsonBuilder gBuilder;
@@ -58,20 +56,96 @@ public class DeserializerTest {
         Arrays.stream(investigators).forEach(System.out::println);
     }
 
-    @Test
+    @Nested
     @DisplayName("Investigator Definitions")
-    public void InvestigatorDefinitionDeserializerTest() throws IOException, URISyntaxException {
-        String json;
-        try (var lines = getStreamFromResourcesFile("Investigators.json")) {
-            json = lines.collect(Collectors.joining());
+    final class InvestigatorDefinitionDeserializerTest {
+        private InvestigatorDefinition[] definitions;
+
+        @BeforeEach
+        void deserialize() throws IOException, URISyntaxException {
+            String json;
+            try (var lines = getStreamFromResourcesFile("Investigators.json")) {
+                json = lines.collect(Collectors.joining());
+            }
+            definitions = new GsonBuilder()
+                    .registerTypeAdapter(InvestigatorDefinition.class, new InvestigatorDefinitionDeserializer())
+                    .create()
+                    .fromJson(json, InvestigatorDefinition[].class);
         }
 
-        var definitions = new GsonBuilder()
-                .registerTypeAdapter(InvestigatorDefinition.class, new InvestigatorDefinitionDeserializer())
-                .create()
-                .fromJson(json, InvestigatorDefinition[].class);
+        @Test
+        void checkCorrectFields() {
+            InvestigatorDefinition joe = Arrays
+                    .stream(definitions)
+                    .filter(d -> d.name().equals("Джо Даймонд"))
+                    .findFirst()
+                    .orElseThrow();
+            assertEquals("Полицейский участок", joe.location());
+            assertEquals("Интуиция", joe.abilities().get(0).name());
 
-        assertTrue(definitions.length > 0);
+            assertEquals(2, joe.startingProperty().commonItems().random());
+            assertEquals("Пистолет 45-го калибра", joe.startingProperty().commonItems().fixed().get(0));
+        }
+
+        @Test
+        void checkOptionalFields() {
+            InvestigatorDefinition jaquelin = Arrays
+                    .stream(definitions)
+                    .filter(d -> d.name().equals("Жаклин Файн"))
+                    .findFirst()
+                    .orElseThrow();
+
+            assertEquals(Blessing.NONE, jaquelin.blessing());
+            assertTrue(jaquelin.canLoan());
+            assertFalse(jaquelin.hasLoan());
+            assertFalse(jaquelin.retainer());
+            assertFalse(jaquelin.cultist());
+        }
+
+        @Test
+        void checkRareFields() {
+            InvestigatorDefinition yorick = Arrays
+                    .stream(definitions)
+                    .filter(d -> d.name().equals("Уильям Йорик"))
+                    .findFirst()
+                    .orElseThrow();
+            InvestigatorDefinition akachi = Arrays
+                    .stream(definitions)
+                    .filter(d -> d.name().equals("Акачи Ониеле"))
+                    .findFirst()
+                    .orElseThrow();
+            InvestigatorDefinition wendi = Arrays
+                    .stream(definitions)
+                    .filter(d -> d.name().equals("Венди Адамс"))
+                    .findFirst()
+                    .orElseThrow();
+            InvestigatorDefinition mary = Arrays
+                    .stream(definitions)
+                    .filter(d -> d.name().equals("Сестра Мэри"))
+                    .findFirst()
+                    .orElseThrow();
+            InvestigatorDefinition rex = Arrays
+                    .stream(definitions)
+                    .filter(d -> d.name().equals("Рекс Мерфи"))
+                    .findFirst()
+                    .orElseThrow();
+
+            assertTrue(yorick.startingProperty().trophies() > 0);
+            assertTrue(akachi.startingProperty().gates() > 0);
+            assertFalse(wendi.canLoan());
+            assertEquals(Blessing.BLESSED, mary.blessing());
+            assertEquals(Blessing.CURSED, rex.blessing());
+        }
+
+        @Test
+        void checkImmutableList() {
+            ArrayList<String> mutableList = new ArrayList<>();
+            mutableList.add("Лишение силы");
+            StartingProperty.CardGroup cardGroup = new StartingProperty.CardGroup(1, mutableList);
+            mutableList.set(0, "Поиск Врат");
+
+            assertNotEquals(mutableList.get(0), cardGroup.fixed().get(0));
+        }
     }
 
     @Nested
@@ -221,7 +295,7 @@ public class DeserializerTest {
 
     @Nested
     @DisplayName("Spells")
-    final class SpellDeserializerTest extends AbstractCardDeserializerTest<Spell> {
+    final class SpellDeserializerTest extends AbstractGameElementDeserializerTest<Spell> {
 
         @Override
         protected Spell[] deserializeCards() throws IOException, URISyntaxException {
@@ -264,15 +338,13 @@ public class DeserializerTest {
 
         @Test
         void handsHaveCorrectRange() {
-            Arrays.stream(cards).forEach(item -> {
-                assertTrue(item.getHands() >= 0 && item.getHands() < 3, item.getName());
-            });
+            Arrays.stream(cards).forEach(item -> assertTrue(item.getHands() >= 0 && item.getHands() < 3, item.getName()));
         }
     }
 
     @Nested
     @DisplayName("Skills")
-    final class SkillDeserializerTest extends AbstractCardDeserializerTest<SkillCard> {
+    final class SkillDeserializerTest extends AbstractGameElementDeserializerTest<SkillCard> {
 
         @Override
         protected SkillCard[] deserializeCards() throws IOException, URISyntaxException {
@@ -310,7 +382,7 @@ public class DeserializerTest {
 
     @Nested
     @DisplayName("Allies")
-    final class AllyDeserializerTest extends AbstractCardDeserializerTest<Ally> {
+    final class AllyDeserializerTest extends AbstractGameElementDeserializerTest<Ally> {
 
         @Override
         protected Ally[] deserializeCards() throws IOException, URISyntaxException {

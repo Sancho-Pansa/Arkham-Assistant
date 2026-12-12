@@ -31,7 +31,7 @@ public class LocationDeserializer extends AbstractDeserializer implements JsonDe
 
     private Location deserializeLocationMetadata(JsonObject locationJson) {
         String name = locationJson.get("name").getAsString();
-        String description = optionallyDeserialize(locationJson, "description", "");
+        String description = optionallyDeserializeString(locationJson, "description", "");
         boolean isStable = !locationJson.has("stable") || locationJson.get("stable").getAsBoolean();
         boolean isStreet = locationJson.has("isStreet") && locationJson.get("isStreet").getAsBoolean();
 

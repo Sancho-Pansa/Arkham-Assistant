@@ -19,9 +19,9 @@ public sealed class ItemDeserializerBridge extends AbstractDeserializer implemen
         JsonObject jsonAbstractItem = jsonElement.getAsJsonObject();
         String name = jsonAbstractItem.get("name").getAsString();
         Expansion e = Expansion.fromString(jsonAbstractItem.get("expansion").getAsString());
-        String itemType = optionallyDeserialize(jsonAbstractItem, "itemType", "NONE");
-        int hands = optionallyDeserialize(jsonAbstractItem, "hands", 0);
-        int cost = optionallyDeserialize(jsonAbstractItem, "cost", 0);
+        String itemType = optionallyDeserializeString(jsonAbstractItem, "itemType", "NONE");
+        int hands = optionallyDeserializeInt(jsonAbstractItem, "hands", 0);
+        int cost = optionallyDeserializeInt(jsonAbstractItem, "cost", 0);
         CardEffect active = deserializeOrNull(jsonAbstractItem, "active");
         CardEffect passive = deserializeOrNull(jsonAbstractItem, "passive");
 

@@ -9,7 +9,9 @@ import io.sanchopansa.arkham.core.Phase;
 import io.sanchopansa.arkham.core.investigators.*;
 
 import java.lang.reflect.Type;
+import java.util.List;
 import java.util.Optional;
+import java.util.function.BiFunction;
 import java.util.stream.Collectors;
 
 public class InvestigatorDefinitionDeserializer extends AbstractDeserializer implements JsonDeserializer<InvestigatorDefinition> {
@@ -32,17 +34,13 @@ public class InvestigatorDefinitionDeserializer extends AbstractDeserializer imp
         int maxLuck = jsonInvestigator.get("maxLuck").getAsInt();
         int focus = jsonInvestigator.get("focus").getAsInt();
 
-        int blessingInt = jsonInvestigator.get("blessing").getAsInt();
+        int blessingInt = optionallyDeserializeInt(jsonInvestigator, "blessing", 0);
         Blessing blessing = blessingInt == 1 ? Blessing.BLESSED : blessingInt == -1 ? Blessing.CURSED : Blessing.NONE;
 
-        boolean retainer = jsonInvestigator.get("retainer").getAsBoolean();
-        boolean cultist = jsonInvestigator.get("cultist").getAsBoolean();
-        boolean hasLoan = jsonInvestigator.get("loan").getAsBoolean();
-
-        boolean canLoan = Optional.ofNullable(jsonInvestigator.get("allowedLoan"))
-                .filter(nullable -> !nullable.isJsonNull())
-                .map(JsonElement::getAsBoolean)
-                .orElse(true);
+        boolean retainer = optionallyDeserializeBoolean(jsonInvestigator, "retainer", false);
+        boolean cultist = optionallyDeserializeBoolean(jsonInvestigator, "cultist", false);
+        boolean hasLoan = optionallyDeserializeBoolean(jsonInvestigator, "loan", false);
+        boolean canLoan = optionallyDeserializeBoolean(jsonInvestigator, "allowedLoan", true);
 
         String location = jsonInvestigator.get("location").getAsString();
 
@@ -80,43 +78,39 @@ public class InvestigatorDefinitionDeserializer extends AbstractDeserializer imp
     }
 
     private StartingProperty deserializePossessions(JsonObject possessionsJson) {
+        BiFunction<JsonObject, String, StartingProperty.CardGroup> cardGroupMapper = ((jsonObject, s) ->
+                Optional.ofNullable(jsonObject.getAsJsonObject(s))
+                        .map(this::deserializeCardGroup)
+                        .orElseGet(() -> new StartingProperty.CardGroup(0, List.of())));
+
         int money = possessionsJson.get("money").getAsInt();
         int clues = possessionsJson.get("clues").getAsInt();
-        PossessionsGroup commons = Optional.ofNullable(possessionsJson.getAsJsonObject("commons"))
-                .map(this::deserializeCardGroup)
-                .orElseGet(() -> new PossessionsGroup(0, new String[0]));
-        PossessionsGroup uniques = Optional.ofNullable(possessionsJson.getAsJsonObject("uniques"))
-                .map(this::deserializeCardGroup)
-                .orElseGet(() -> new PossessionsGroup(0, new String[0]));
-        PossessionsGroup spells = Optional.ofNullable(possessionsJson.getAsJsonObject("spells"))
-                .map(this::deserializeCardGroup)
-                .orElseGet(() -> new PossessionsGroup(0, new String[0]));
-        PossessionsGroup skills = Optional.ofNullable(possessionsJson.getAsJsonObject("skills"))
-                .map(this::deserializeCardGroup)
-                .orElseGet(() -> new PossessionsGroup(0, new String[0]));
-        PossessionsGroup allies = Optional.ofNullable(possessionsJson.getAsJsonObject("allies"))
-                .map(this::deserializeCardGroup)
-                .orElseGet(() -> new PossessionsGroup(0, new String[0]));
+
+        StartingProperty.CardGroup commons = cardGroupMapper.apply(possessionsJson, "commons");
+        StartingProperty.CardGroup uniques = cardGroupMapper.apply(possessionsJson, "uniques");
+        StartingProperty.CardGroup spells  = cardGroupMapper.apply(possessionsJson, "spells");
+        StartingProperty.CardGroup skills  = cardGroupMapper.apply(possessionsJson, "skills");
+        StartingProperty.CardGroup allies  = cardGroupMapper.apply(possessionsJson, "allies");
+
+        int trophies = optionallyDeserializeInt(possessionsJson, "trophies", 0);
+        int gates = optionallyDeserializeInt(possessionsJson, "gates", 0);
 
         return new StartingProperty(
                 money,
                 clues,
-                commons.random,
-                commons.fixed,
-                uniques.random,
-                uniques.fixed,
-                spells.random,
-                spells.fixed,
-                skills.random,
-                skills.fixed,
-                allies.random,
-                allies.fixed
+                commons,
+                uniques,
+                spells,
+                skills,
+                allies,
+                trophies,
+                gates
         );
     }
 
-    private PossessionsGroup deserializeCardGroup(JsonObject cardGroupJson) {
+    private StartingProperty.CardGroup deserializeCardGroup(JsonObject cardGroupJson) {
         int randomItems = cardGroupJson.get("random").getAsInt();
-        String[] fixedItems;
+        List<String> fixedItems;
         var fixedJson = cardGroupJson.get("fixed").getAsJsonArray();
         if(Optional.ofNullable(fixedJson).isPresent()) {
             fixedItems = fixedJson
@@ -124,21 +118,14 @@ public class InvestigatorDefinitionDeserializer extends AbstractDeserializer imp
                     .asList()
                     .stream()
                     .map(JsonElement::getAsString)
-                    .toArray(String[]::new);
+                    .collect(Collectors.toList());
         } else {
-            fixedItems = new String[0];
+            fixedItems = List.of();
         }
 
-        return new PossessionsGroup(
+        return new StartingProperty.CardGroup(
                 randomItems,
                 fixedItems
         );
-    }
-
-    private record PossessionsGroup(
-            int random,
-            String[] fixed
-    ) {
-
     }
 }
