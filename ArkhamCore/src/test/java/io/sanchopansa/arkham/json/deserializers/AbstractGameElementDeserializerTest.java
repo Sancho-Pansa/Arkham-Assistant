@@ -2,7 +2,6 @@ package io.sanchopansa.arkham.json.deserializers;
 
 import io.sanchopansa.arkham.core.AbstractGameElement;
 import io.sanchopansa.arkham.core.Expansion;
-import io.sanchopansa.arkham.core.cards.AbstractCard;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -16,7 +15,7 @@ import java.util.stream.Collectors;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public abstract class AbstractCardDeserializerTest<T extends AbstractCard> {
+public abstract class AbstractGameElementDeserializerTest<T extends AbstractGameElement> {
     protected T[] cards;
 
     protected abstract T[] deserializeCards() throws IOException, URISyntaxException;

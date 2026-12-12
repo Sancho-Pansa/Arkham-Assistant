@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @Nested
 abstract sealed class AbstractItemDeserializerTest<T extends AbstractItem>
-    extends AbstractCardDeserializerTest<AbstractItem>
+    extends AbstractGameElementDeserializerTest<AbstractItem>
         permits DeserializerTest.CommonItemDeserializerTest,
         DeserializerTest.UniqueItemDeserializerTest {
 
