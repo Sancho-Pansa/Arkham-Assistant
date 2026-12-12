@@ -108,7 +108,7 @@ public class GameEngine implements GameEngineInterface {
         boolean areSealsPlaced = this.gameInstance.getPlacedSeals() >= Game.SEALS_LIMIT;
         boolean areGatesClosed = this.gameInstance.getActiveGates().isEmpty();
         int totalGateTrophies = this.gameInstance.getPlayers().stream()
-                .map(Investigator::getGateTrophies)
+                .map(Investigator::getGates)
                 .reduce(0,
                         (sum, gates) -> sum + gates.size(),
                         Integer::sum

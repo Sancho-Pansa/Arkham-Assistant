@@ -17,7 +17,7 @@ import java.util.Queue;
  *
  * @author SanchoPansa
  */
-public class Investigator extends AbstractGameElement {
+public final class Investigator extends AbstractGameElement {
     // Основные характеристики
     private final String name;
     private final String title;
@@ -31,7 +31,7 @@ public class Investigator extends AbstractGameElement {
     private boolean alive = true;
 
     // Вторичные характеристики
-    private Blessing blessing = Blessing.NONE; // Благословение
+    private Blessing blessing = Blessing.NONE;      // Благословение
     private boolean hasRetainer = false;            // Гонорар
     private boolean hasLoan = false;                // Ссуда
     private boolean canLoan = true;                 // Возможность брать ссуду
@@ -42,101 +42,29 @@ public class Investigator extends AbstractGameElement {
     private int money = 0;
     private int clueTokens = 0;
     private final List<CommonItem> commonItems = new ArrayList<>();
-    private InitialPossessions initialCommons;
     private final List<UniqueItem> uniqueItems = new ArrayList<>();
-    private InitialPossessions initialUniques;
     private final List<Spell> spells = new ArrayList<>();
-    private InitialPossessions initialSpells;
     private final List<SkillCard> skills = new ArrayList<>();
-    private InitialPossessions initialSkills;
     private final List<Ally> allies = new ArrayList<>();
-    private InitialPossessions initialAllies;
     private final List<AbstractCard> specials = new ArrayList<>();
-    private final Queue<Monster> monsterTrophies = new ArrayDeque<>();
-    private InitialPossessions initialMonsters;
-    private final Queue<Gate> gateTrophies = new ArrayDeque<>();
+    private final Queue<Monster> trophies = new ArrayDeque<>();
+    private final Queue<Gate> gates = new ArrayDeque<>();
 
     public Investigator(Expansion e,
                         String name,
                         String title,
                         int stamina,
                         int sanity,
-                        int focus,
                         int minSpeed,
                         int maxSneak,
                         int minFight,
                         int maxWill,
                         int minLore,
                         int maxLuck,
+                        int focus,
                         List<Ability> abilities
     ) {
         super(e);
-        this.name = name;
-        this.title = title;
-        this.stamina = new Stat(stamina);
-        this.sanity = new Stat(sanity);
-        this.focus = new Stat(focus);
-        this.SS = new Skill(minSpeed, maxSneak);
-        this.FW = new Skill(minFight, maxWill);
-        this.LL = new Skill(minLore, maxLuck);
-        this.abilities = abilities;
-    }
-
-    public Investigator(Expansion e,
-                        String name,
-                        String title,
-                        int stamina,
-                        int sanity,
-                        int focus,
-                        int minSpeed,
-                        int maxSneak,
-                        int minFight,
-                        int maxWill,
-                        int minLore,
-                        int maxLuck,
-                        List<Ability> abilities,
-                        int randomCommons,
-                        String[] fixedCommons,
-                        int randomUniques,
-                        String[] fixedUniques,
-                        int randomSpells,
-                        String[] fixedSpells,
-                        int randomSkills,
-                        String[] fixedSkills,
-                        int randomAllies,
-                        String[] fixedAllies
-    ) {
-        super(e);
-        this.name = name;
-        this.title = title;
-        this.stamina = new Stat(stamina);
-        this.sanity = new Stat(sanity);
-        this.focus = new Stat(focus);
-        this.SS = new Skill(minSpeed, maxSneak);
-        this.FW = new Skill(minFight, maxWill);
-        this.LL = new Skill(minLore, maxLuck);
-        this.abilities = abilities;
-        this.initialCommons = new InitialPossessions(randomCommons, fixedCommons);
-        this.initialUniques = new InitialPossessions(randomUniques, fixedUniques);
-        this.initialSpells = new InitialPossessions(randomSpells, fixedSpells);
-        this.initialSkills = new InitialPossessions(randomSkills, fixedSkills);
-        this.initialAllies = new InitialPossessions(randomAllies, fixedAllies);
-    }
-
-    public Investigator(String name,
-                        String title,
-                        int stamina,
-                        int sanity,
-                        int focus,
-                        int minSpeed,
-                        int maxSneak,
-                        int minFight,
-                        int maxWill,
-                        int minLore,
-                        int maxLuck,
-                        List<Ability> abilities
-    ) {
-        super(Expansion.VANILLA);
         this.name = name;
         this.title = title;
         this.stamina = new Stat(stamina);
@@ -212,8 +140,8 @@ public class Investigator extends AbstractGameElement {
         this.money = money;
     }
 
-    public void addMoney(int money) {
-        this.money += money;
+    public void addMoney(int delta) {
+        this.money += delta;
     }
 
     public int getClueTokens() {
@@ -224,8 +152,8 @@ public class Investigator extends AbstractGameElement {
         this.clueTokens = clueTokens;
     }
 
-    public void addClueTokens(int clueTokens) {
-        this.clueTokens += clueTokens;
+    public void addClueTokens(int delta) {
+        this.clueTokens += delta;
     }
 
     public boolean hasRetainer() {
@@ -250,6 +178,10 @@ public class Investigator extends AbstractGameElement {
 
     public boolean canLoan() {
         return this.canLoan;
+    }
+
+    public void setLoanAllowance(boolean flag) {
+        this.canLoan = flag;
     }
 
     public void returnLoan() {
@@ -281,12 +213,8 @@ public class Investigator extends AbstractGameElement {
         return this.silverTwilight;
     }
 
-    public void bless() {
-        this.blessing = this.blessing == Blessing.CURSED ? Blessing.NONE : Blessing.BLESSED;
-    }
-
-    public void curse() {
-        this.blessing = this.blessing == Blessing.BLESSED ? Blessing.NONE : Blessing.CURSED;
+    public void setSilverTwilight(boolean flag) {
+        this.silverTwilight = flag;
     }
 
     public void joinSilverTwilight() {
@@ -295,6 +223,14 @@ public class Investigator extends AbstractGameElement {
 
     public void leaveSilverTwilight() {
         this.silverTwilight = false;
+    }
+
+    public void bless() {
+        this.blessing = this.blessing == Blessing.CURSED ? Blessing.NONE : Blessing.BLESSED;
+    }
+
+    public void curse() {
+        this.blessing = this.blessing == Blessing.BLESSED ? Blessing.NONE : Blessing.CURSED;
     }
 
     public Stat getFocus() {
@@ -313,10 +249,6 @@ public class Investigator extends AbstractGameElement {
         this.commonItems.add(item);
     }
 
-    public void setInitialCommonItems(int random, String[] fixed) {
-        this.initialCommons = new InitialPossessions(random, fixed);
-    }
-
     public boolean removeCommonItem(CommonItem item) {
         return this.commonItems.remove(item);
     }
@@ -327,10 +259,6 @@ public class Investigator extends AbstractGameElement {
 
     public void addUniqueItem(UniqueItem item) {
         this.uniqueItems.add(item);
-    }
-
-    public void setInitialUniqueItems(int random, String[] fixed) {
-        this.initialUniques = new InitialPossessions(random, fixed);
     }
 
     public boolean removeUniqueItem(UniqueItem item) {
@@ -345,10 +273,6 @@ public class Investigator extends AbstractGameElement {
         this.spells.add(spell);
     }
 
-    public void setInitialSpells(int random, String[] fixed) {
-        this.initialSpells = new InitialPossessions(random, fixed);
-    }
-
     public boolean removeSpell(Spell spell) {
         return this.spells.remove(spell);
     }
@@ -361,10 +285,6 @@ public class Investigator extends AbstractGameElement {
         this.skills.add(skill);
     }
 
-    public void setInitialSkills(int random, String[] fixed) {
-        this.initialSkills = new InitialPossessions(random, fixed);
-    }
-
     public boolean removeSkill(SkillCard skill) {
         return this.skills.remove(skill);
     }
@@ -375,10 +295,6 @@ public class Investigator extends AbstractGameElement {
 
     public void addAlly(Ally ally) {
         this.allies.add(ally);
-    }
-
-    public void setInitialAllies(int random, String[] fixed) {
-        this.initialAllies = new InitialPossessions(random, fixed);
     }
 
     public boolean removeAlly(Ally ally) {
@@ -397,32 +313,28 @@ public class Investigator extends AbstractGameElement {
         return this.specials.remove(card);
     }
 
-    public Queue<Monster> getMonsterTrophies() {
-        return monsterTrophies;
+    public Queue<Monster> getTrophies() {
+        return trophies;
     }
 
     public void addMonsterTrophy(Monster monster) {
-        this.monsterTrophies.add(monster);
-    }
-
-    public void setInitialMonsters(int random, String[] fixed) {
-        this.initialSkills = new InitialPossessions(random, fixed);
+        this.trophies.add(monster);
     }
 
     public boolean removeMonsterTrophy(Monster monster) {
-        return this.monsterTrophies.remove(monster);
+        return this.trophies.remove(monster);
     }
 
-    public Queue<Gate> getGateTrophies() {
-        return gateTrophies;
+    public Queue<Gate> getGates() {
+        return gates;
     }
 
     public void addGateTrophy(Gate gate) {
-        this.gateTrophies.add(gate);
+        this.gates.add(gate);
     }
 
     public boolean removeGateTrophy(Gate gate) {
-        return this.gateTrophies.remove(gate);
+        return this.gates.remove(gate);
     }
 
     public boolean isAlive() {
@@ -431,37 +343,6 @@ public class Investigator extends AbstractGameElement {
 
     public void kill() {
         this.alive = false;
-    }
-
-    /**
-     * Колоды должны быть уже перемешаны.
-     */
-    public void generateStartingItems(
-            Queue<CommonItem> commons,
-            Queue<UniqueItem> uniques,
-            Queue<Spell> spells,
-            Queue<SkillCard> skills,
-            Queue<Ally> allies
-    ) {
-        getCardsFromDecks(commons, initialCommons, this.commonItems);
-        getCardsFromDecks(uniques, initialUniques, this.uniqueItems);
-        getCardsFromDecks(spells, initialSpells, this.spells);
-        getCardsFromDecks(skills, initialSkills, this.skills);
-        getCardsFromDecks(allies, initialAllies, this.allies);
-    }
-
-    private <T extends AbstractCard> void getCardsFromDecks(Queue<T> deck, InitialPossessions initialPossessions, List<T> investigatorList) {
-        for(String itemName : initialPossessions.fixedItems) {
-            for(T current : deck) {
-                if(current.getName().equals(itemName)) {
-                    investigatorList.add(current);
-                    break;
-                }
-            }
-        }
-        for(int i = 0; i < initialPossessions.randomItems; i++) {
-            deck.remove();
-        }
     }
 
     @Override
@@ -491,8 +372,8 @@ public class Investigator extends AbstractGameElement {
         sb.append(",\n\tskills=").append(skills);
         sb.append(",\n\tallies=").append(allies);
         sb.append(",\n\tspecials=").append(specials);
-        sb.append(",\n\tmonster trophies=").append(monsterTrophies);
-        sb.append(",\n\tgate trophies=").append(gateTrophies);
+        sb.append(",\n\tmonster trophies=").append(trophies);
+        sb.append(",\n\tgate trophies=").append(gates);
         sb.append("\n}");
         return sb.toString();
     }
@@ -507,8 +388,4 @@ public class Investigator extends AbstractGameElement {
                     "\n}";
         }
     }
-
-    private record InitialPossessions(int randomItems, String[] fixedItems) {
-    }
-
 }

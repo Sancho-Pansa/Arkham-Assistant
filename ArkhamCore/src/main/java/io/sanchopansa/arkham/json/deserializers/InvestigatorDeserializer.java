@@ -1,21 +1,15 @@
 package io.sanchopansa.arkham.json.deserializers;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParseException;
+import com.google.gson.*;
+import io.sanchopansa.arkham.core.Expansion;
+import io.sanchopansa.arkham.core.Phase;
+import io.sanchopansa.arkham.core.investigators.Investigator;
 
 import java.lang.reflect.Type;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import io.sanchopansa.arkham.core.Expansion;
-import io.sanchopansa.arkham.core.Phase;
-import io.sanchopansa.arkham.core.investigators.Investigator;
-
-public class InvestigatorDeserializer implements JsonDeserializer<Investigator> {
+public class InvestigatorDeserializer extends AbstractDeserializer implements JsonDeserializer<Investigator> {
     @Override
     public Investigator deserialize(JsonElement jsonElement, Type type, JsonDeserializationContext jsonDeserializationContext) throws JsonParseException {
         JsonObject jsonInvestigator = jsonElement.getAsJsonObject();
@@ -52,20 +46,38 @@ public class InvestigatorDeserializer implements JsonDeserializer<Investigator> 
                 title,
                 stamina,
                 sanity,
-                focus,
                 minSpeed,
                 maxSneak,
                 minFight,
                 maxWill,
                 minLore,
                 maxLuck,
+                focus,
                 abilities
         );
 
-        JsonObject possessions = jsonInvestigator.get("possessions").getAsJsonObject();
-        investigator.setMoney(possessions.get("money").getAsInt());
-        investigator.setClueTokens(possessions.get("clues").getAsInt());
+        JsonObject possessionsJson = jsonInvestigator.get("possessions").getAsJsonObject();
+        int money = optionallyDeserializeInt(possessionsJson, "money", 0);
+        int clues = optionallyDeserializeInt(possessionsJson, "clues", 0);
 
+        int blessingInt = optionallyDeserializeInt(jsonInvestigator, "blessing", 0);
+        if (blessingInt == 1) {
+            investigator.bless();
+        } else if (blessingInt == -1) {
+            investigator.curse();
+        }
+
+        boolean retainer = optionallyDeserializeBoolean(jsonInvestigator, "retainer", false);
+        boolean cultist = optionallyDeserializeBoolean(jsonInvestigator, "cultist", false);
+        boolean hasLoan = optionallyDeserializeBoolean(jsonInvestigator, "loan", false);
+        boolean canLoan = optionallyDeserializeBoolean(jsonInvestigator, "allowedLoan", true);
+
+        investigator.setMoney(money);
+        investigator.setClueTokens(clues);
+        investigator.setRetainer(retainer);
+        investigator.setLoan(hasLoan);
+        investigator.setLoanAllowance(canLoan);
+        investigator.setSilverTwilight(cultist);
 
         return investigator;
     }
