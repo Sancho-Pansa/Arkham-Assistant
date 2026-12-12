@@ -8,7 +8,7 @@ android {
 
     defaultConfig {
         applicationId = "io.sanchopansa.arkham.android"
-        minSdk = 28
+        minSdk = 29
         versionCode = 1
         versionName = "1.0"
 
@@ -24,7 +24,9 @@ android {
             )
         }
     }
+
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -59,4 +61,6 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
+
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
 }
