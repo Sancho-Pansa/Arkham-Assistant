@@ -1,9 +1,9 @@
 package io.sanchopansa.arkham.android.ui.screens
 
-import androidx.annotation.StringRes
-
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -22,14 +21,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.sanchopansa.arkham.android.R
+import io.sanchopansa.arkham.android.ui.OptionalText
 import io.sanchopansa.arkham.core.Phase
 import io.sanchopansa.arkham.core.investigators.InvestigatorDefinition
 import io.sanchopansa.arkham.core.investigators.SkillRecord
+import io.sanchopansa.arkham.core.investigators.StartingProperty
 
 @Composable
 fun InvestigatorDetails(
@@ -53,8 +55,7 @@ fun InvestigatorDetails(
                 Text(investigator.title, style = MaterialTheme.typography.titleMedium)
             }
 
-            Text(stringResource(R.string.investigator_health, investigator.stamina))
-            Text(stringResource(R.string.investigator_sanity, investigator.sanity))
+            Text("${stringResource(R.string.investigator_health, investigator.stamina)}\n${stringResource(R.string.investigator_sanity, investigator.sanity)}")
 
             Column {
                 Text(
@@ -76,18 +77,33 @@ fun InvestigatorDetails(
                     R.string.skill_lore,
                     R.string.skill_luck
                 )
+                Text(stringResource(R.string.investigator_focus, investigator.focus))
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                val property = investigator.startingProperty
+                val basicPossessionsText = mutableListOf(
+                    property.money to stringResource(R.string.investigator_fixed_money, property.money),
+                    property.clues to pluralStringResource(
+                        R.plurals.investigator_fixed_clues,
+                        property.clues,
+                        property.clues
+                    )
+                )
+                    .filter { (count, _) -> count > 0 }
+                    .joinToString(", ") { (_, name) -> name }
+
                 Text(
                     stringResource(R.string.investigator_possessions),
                     style = MaterialTheme.typography.titleLarge
                 )
-                Text(stringResource(R.string.investigator_money, investigator.startingProperty.money))
-                Text(stringResource(R.string.investigator_clues, investigator.startingProperty.clues))
-                Text(stringResource(R.string.investigator_resources_placeholder))
+                OptionalText(basicPossessionsText)
+                specificPossessionsText(property)
+                randomPossessionsText(property)
             }
 
+            // TODO: Нестандартные ресурсы (врата, трофеи)
+            // TODO: Особые карты (благословение, культ, гонорар)
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
                     stringResource(R.string.investigator_ability),
@@ -113,7 +129,7 @@ fun InvestigatorDetails(
                 }
             }
 
-            Text(stringResource(R.string.investigator_location_placeholder))
+            Text(stringResource(R.string.investigator_location, investigator.location))
         }
 
         Row(
@@ -146,7 +162,12 @@ private fun SkillTable(
 @Composable
 private fun TableRow(title: String, start: Int, step: Int, modifier: Modifier, color: Color) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = modifier.fillMaxWidth(0.8f)) {
-        Text(text = title, modifier = Modifier.weight(0.6f), fontWeight = FontWeight.Bold, color = color)
+        Text(
+            text = title,
+            modifier = Modifier.weight(0.6f),
+            fontWeight = FontWeight.Bold,
+            color = color
+        )
         repeat(4) { index ->
             Text(
                 text = "${start + step * index}",
@@ -156,4 +177,60 @@ private fun TableRow(title: String, start: Int, step: Int, modifier: Modifier, c
             )
         }
     }
+}
+
+@Composable
+private fun specificPossessionsText(property: StartingProperty) {
+    val specificProperty = listOf(
+        property.commonItems.fixed to R.plurals.investigator_fixed_possessions_common,
+        property.uniqueItems.fixed to R.plurals.investigator_fixed_possessions_unique,
+        property.spells.fixed to R.plurals.investigator_fixed_possessions_spell,
+        property.skills.fixed to R.plurals.investigator_fixed_possessions_skill,
+        property.allies.fixed to R.plurals.investigator_fixed_possessions_ally
+    ).filter { (list, _) -> list.isNotEmpty() }
+
+    if (specificProperty.isEmpty()) {
+        return
+    }
+
+    val lines = specificProperty.map { (list, pluralResourceId) ->
+        "${
+            pluralStringResource(
+                pluralResourceId,
+                list.size,
+                list.size
+            )
+        }: ${list.joinToString(", ")}"
+    }.joinToString("\n")
+
+    Text(lines)
+}
+
+@Composable
+private fun randomPossessionsText(property: StartingProperty) {
+    val randomProperty = listOf(
+        property.commonItems.random to R.plurals.investigator_random_possessions_common,
+        property.uniqueItems.random to R.plurals.investigator_random_possessions_unique,
+        property.spells.random to R.plurals.investigator_random_possessions_spell,
+        property.skills.random to R.plurals.investigator_random_possessions_skill,
+        property.allies.random to R.plurals.investigator_random_possessions_ally
+    ).filter { (count, _) -> count > 0 }
+
+    if (randomProperty.isEmpty()) {
+        return
+    }
+
+    val lines = randomProperty.map { (count, pluralResourceId) ->
+        pluralStringResource(
+            pluralResourceId,
+            count,
+            count
+        )
+    }
+
+    Text(
+        stringResource(R.string.investigator_random_possessions),
+        style = MaterialTheme.typography.titleMedium
+    )
+    Text(lines.joinToString("\n"))
 }

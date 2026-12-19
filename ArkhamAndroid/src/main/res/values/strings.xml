@@ -4,14 +4,77 @@
     <string name="game_master_mode">Режим ведущего</string>
     <string name="new_game">Начать новую партию</string>
     <string name="restore_game">Восстановить предыдущую партию</string>
+
+    <!-- Окно выбора Сыщика -->
     <string name="choose_investigator">Выберите сыщика</string>
-    <string name="investigator_health">Здоровье — %1$d</string>
-    <string name="investigator_sanity">Рассудок — %1$d</string>
+    <string name="investigator_health">Здоровье: %1$d</string>
+    <string name="investigator_sanity">Рассудок: %1$d</string>
+    <string name="investigator_focus">Собранность: %1$d</string>
     <string name="investigator_possessions">Имущество</string>
-    <string name="investigator_money">Деньги — %1$d</string>
-    <string name="investigator_clues">Улики — %1$d</string>
-    <string name="investigator_resources_placeholder">Ресурсы — (TODO)</string>
-    <string name="investigator_location_placeholder">Стартовая локация — (TODO)</string>
+    <string name="investigator_fixed_money">\$%1$d</string>
+    <plurals name="investigator_fixed_clues">
+        <item quantity="one">%d улика</item>
+        <item quantity="few">%d улики</item>
+        <item quantity="many">%d улик</item>
+        <item quantity="other">%d улик</item>
+    </plurals>
+    <plurals name="investigator_fixed_possessions_common">
+        <item quantity="one">Простая вещь</item>
+        <item quantity="many">Простые вещи</item>
+        <item quantity="other">Простые вещи</item>
+    </plurals>
+    <plurals name="investigator_fixed_possessions_unique">
+        <item quantity="one">Уникальная вещь</item>
+        <item quantity="many">Уникальные вещи</item>
+        <item quantity="other">Уникальные вещи</item>
+    </plurals>
+    <plurals name="investigator_fixed_possessions_spell">
+        <item quantity="one">Заклинание</item>
+        <item quantity="many">Заклинания</item>
+        <item quantity="other">Заклинания</item>
+    </plurals>
+    <plurals name="investigator_fixed_possessions_skill">
+        <item quantity="one">Навык</item>
+        <item quantity="many">Навыки</item>
+        <item quantity="other">Навыки</item>
+    </plurals>
+    <plurals name="investigator_fixed_possessions_ally">
+        <item quantity="one">Союзник</item>
+        <item quantity="many">Союзники</item>
+        <item quantity="other">Союзники</item>
+    </plurals>
+    <string name="investigator_random_possessions">Случайные ресурсы</string>
+    <plurals name="investigator_random_possessions_common">
+        <item quantity="one">%d Простая вещь</item>
+        <item quantity="few">%d Простые вещи</item>
+        <item quantity="many">%d Простых вещей</item>
+        <item quantity="other">%d Простых вещей</item>
+    </plurals>
+    <plurals name="investigator_random_possessions_unique">
+        <item quantity="one">%d Уникальная вещь</item>
+        <item quantity="few">%d Уникальные вещи</item>
+        <item quantity="many">%d Уникальных вещей</item>
+        <item quantity="other">%d Уникальных вещей</item>
+    </plurals>
+    <plurals name="investigator_random_possessions_spell">
+        <item quantity="one">%d Заклинание</item>
+        <item quantity="few">%d Заклинания</item>
+        <item quantity="many">%d Заклинаний</item>
+        <item quantity="other">%d Заклинаний</item>
+    </plurals>
+    <plurals name="investigator_random_possessions_skill">
+        <item quantity="one">%d Навык</item>
+        <item quantity="few">%d Навыка</item>
+        <item quantity="many">%d Навыков</item>
+        <item quantity="other">%d Навыков</item>
+    </plurals>
+    <plurals name="investigator_random_possessions_ally">
+        <item quantity="one">%d Союзник</item>
+        <item quantity="few">%d Союзника</item>
+        <item quantity="many">%d Союзников</item>
+        <item quantity="other">%d Союзников</item>
+    </plurals>
+    <string name="investigator_location">Стартовая локация — %1$s</string>
     <string name="investigator_skills">Навыки</string>
     <string name="skill_speed">Скорость</string>
     <string name="skill_sneak">Скрытность</string>
